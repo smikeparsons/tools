@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manage App Hub</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <div class="admin-top">
+      <h1>Manage your App Hub</h1>
+      <a href="./index.html">← Back to hub</a>
+    </div>
+
+    <div class="admin-card">
+      <h2>1. Connect to GitHub</h2>
+      <p class="help-text">
+        This is a one-time setup per browser. Create a <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained personal access token</a>
+        scoped to <strong>only this repository</strong> with <strong>Contents: Read and write</strong> permission, then paste it below.
+        The token is stored only in this browser's local storage — never sent anywhere except GitHub's API.
+      </p>
+      <div class="field-row">
+        <div class="field">
+          <label>GitHub username / organization</label>
+          <input type="text" id="cfgOwner" placeholder="e.g. seanparsons">
+        </div>
+        <div class="field">
+          <label>Repository name</label>
+          <input type="text" id="cfgRepo" placeholder="e.g. app-hub">
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label>Branch</label>
+          <input type="text" id="cfgBranch" placeholder="main">
+        </div>
+        <div class="field">
+          <label>Personal access token</label>
+          <input type="password" id="cfgToken" placeholder="github_pat_…">
+        </div>
+      </div>
+      <button class="btn btn-primary" id="btnSaveConn" type="button">Save &amp; test connection</button>
+      <button class="btn btn-secondary" id="btnClearConn" type="button">Forget saved token</button>
+      <div class="status-msg" id="connStatus"></div>
+    </div>
+
+    <div class="admin-tabs">
+      <button class="admin-tab active" data-tab="add">Add App</button>
+      <button class="admin-tab" data-tab="manage">Manage Apps</button>
+      <button class="admin-tab" data-tab="design">Design</button>
+    </div>
+
+    <div class="admin-panel active" id="panel-add">
+      <div class="admin-card">
+        <h2>2. Add a new app</h2>
+        <div class="field">
+          <label>Title</label>
+          <input type="text" id="appTitle" placeholder="e.g. Weight & Balance Calculator">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea id="appDesc" placeholder="One or two sentences about what this app does."></textarea>
+        </div>
+        <div class="field">
+          <label>Category</label>
+          <input type="text" id="appCategory" placeholder="e.g. Aviation">
+        </div>
+        <div class="field">
+          <label>HTML file</label>
+          <input type="file" id="appFile" accept=".html">
+        </div>
+        <button class="btn btn-primary" id="btnPublishApp" type="button">Publish app</button>
+        <div class="status-msg" id="addStatus"></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" id="panel-manage">
+      <div class="admin-card">
+        <h2>Registered apps</h2>
+        <button class="btn btn-secondary" id="btnRefreshManage" type="button" style="margin-bottom:16px;">Refresh list</button>
+        <div class="manage-list" id="manageList">
+          <div class="hub-empty">Connect to GitHub, then open this tab to load your apps.</div>
+        </div>
+        <div class="status-msg" id="manageStatus"></div>
+      </div>
+    </div>
+
+    <div class="admin-panel" id="panel-design">
+      <div class="admin-card">
+        <h2>Design your hub</h2>
+        <div class="field">
+          <label>Site title</label>
+          <input type="text" id="designSiteTitle">
+        </div>
+        <div class="field">
+          <label>Subtitle</label>
+          <input type="text" id="designSubtitle">
+        </div>
+        <div class="field">
+          <label>Icon (emoji)</label>
+          <input type="text" id="designIcon" maxlength="4">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Primary / accent color</label>
+            <div class="field-color"><input type="color" id="designPrimary"></div>
+          </div>
+          <div class="field">
+            <label>Background color</label>
+            <div class="field-color"><input type="color" id="designBg"></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Card color</label>
+            <div class="field-color"><input type="color" id="designCard"></div>
+          </div>
+          <div class="field">
+            <label>Text color</label>
+            <div class="field-color"><input type="color" id="designText"></div>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Font</label>
+            <select id="designFont">
+              <option value="system">System default</option>
+              <option value="inter">Inter</option>
+              <option value="poppins">Poppins</option>
+              <option value="roboto">Roboto</option>
+              <option value="merriweather">Merriweather</option>
+              <option value="georgia">Georgia (serif)</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Card corners</label>
+            <select id="designCardStyle">
+              <option value="rounded">Rounded</option>
+              <option value="square">Square</option>
+            </select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Layout</label>
+            <select id="designLayout">
+              <option value="grid">Grid</option>
+              <option value="list">List</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            <div class="toggle-row"><input type="checkbox" id="designShadow"> Card shadows</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="btnPublishDesign" type="button">Publish design</button>
+        <div class="status-msg" id="designStatus"></div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Live preview</h2>
+        <div class="preview-wrap">
+          <div class="hub-scope" id="previewScope">
+            <div class="hub-inner">
+              <div class="hub-header">
+                <div class="hub-icon">🧰</div>
+                <h1 class="hub-title">App Hub</h1>
+                <p class="hub-subtitle">Preview</p>
+              </div>
+              <div class="hub-controls">
+                <div class="hub-chips"></div>
+              </div>
+              <div class="app-grid"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/hub.js"></script>
+  <script src="./assets/admin.js"></script>
+</body>
+</html>

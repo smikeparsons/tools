@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 141 Chief Instructor Checkride Prep</title>
+<style>
+:root{
+  --navy:#0b1f33;
+  --navy2:#122a45;
+  --navy3:#1a3958;
+  --gold:#d4a02a;
+  --gold-light:#f0c860;
+  --ink:#1d2733;
+  --ink-soft:#4a5a6b;
+  --paper:#f6f5f0;
+  --card:#ffffff;
+  --line:#e2e1d8;
+  --green:#2e7d4f;
+  --red:#b0402f;
+  --radius:10px;
+  --shadow:0 1px 3px rgba(11,31,51,.08), 0 1px 2px rgba(11,31,51,.06);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  font-family:"Segoe UI",-apple-system,BlinkMacSystemFont,Helvetica,Arial,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.5;
+}
+a{color:inherit;}
+.app{display:flex; min-height:100vh;}
+
+/* ---------- Sidebar ---------- */
+.sidebar{
+  width:280px; flex:0 0 280px;
+  background:linear-gradient(180deg,var(--navy),var(--navy2));
+  color:#dce7f2;
+  padding:18px 14px 24px;
+  position:sticky; top:0; align-self:flex-start;
+  height:100vh; overflow-y:auto;
+}
+.brand{
+  display:flex; align-items:center; gap:10px;
+  padding:4px 6px 16px;
+  border-bottom:1px solid rgba(255,255,255,.12);
+  margin-bottom:14px;
+}
+.brand-badge{
+  width:36px;height:36px;border-radius:8px;
+  background:var(--gold); color:var(--navy); font-weight:800;
+  display:flex; align-items:center; justify-content:center; font-size:15px;
+  flex:0 0 36px;
+}
+.brand-text h1{font-size:14.5px; margin:0; color:#fff; letter-spacing:.2px;}
+.brand-text p{font-size:11px; margin:2px 0 0; color:#9db3c8;}
+
+.search-wrap{position:relative; margin-bottom:14px;}
+#searchInput{
+  width:100%; padding:9px 10px 9px 30px; border-radius:8px; border:1px solid rgba(255,255,255,.18);
+  background:rgba(255,255,255,.08); color:#fff; font-size:13px; outline:none;
+}
+#searchInput::placeholder{color:#8fa5ba;}
+.search-wrap svg{position:absolute; left:9px; top:9px; width:14px; height:14px; opacity:.6;}
+#searchResults{
+  position:absolute; top:38px; left:0; right:0; background:#fff; color:var(--ink);
+  border-radius:8px; box-shadow:var(--shadow); max-height:340px; overflow-y:auto; z-index:40; display:none;
+}
+#searchResults .sr-item{padding:8px 10px; border-bottom:1px solid var(--line); cursor:pointer; font-size:12.5px;}
+#searchResults .sr-item:hover{background:#f2f1ea;}
+#searchResults .sr-item b{color:var(--navy);}
+#searchResults .sr-empty{padding:10px; font-size:12.5px; color:var(--ink-soft);}
+
+nav.navlist{display:flex; flex-direction:column; gap:2px;}
+.nav-section-label{
+  font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:#7f96ac;
+  margin:14px 8px 4px;
+}
+.nav-item{
+  display:flex; align-items:center; gap:9px;
+  padding:8px 10px; border-radius:7px; cursor:pointer; font-size:13.2px; color:#cfdcea;
+  border:1px solid transparent;
+}
+.nav-item:hover{background:rgba(255,255,255,.06);}
+.nav-item.active{background:var(--gold); color:var(--navy); font-weight:700;}
+.nav-item .tag{
+  font-size:10px; font-weight:800; width:20px; height:20px; border-radius:5px;
+  display:flex; align-items:center; justify-content:center; flex:0 0 20px;
+  background:rgba(255,255,255,.12); color:#fff;
+}
+.nav-item.active .tag{background:var(--navy); color:var(--gold);}
+.nav-progress{font-size:10.5px; margin-left:auto; color:#8fa5ba; font-weight:600;}
+.nav-item.active .nav-progress{color:var(--navy);}
+
+/* ---------- Main ---------- */
+main{flex:1; min-width:0; padding:28px 34px 80px; max-width:980px;}
+.view{display:none;}
+.view.active{display:block;}
+
+.pagehead{margin-bottom:22px;}
+.pagehead .eyebrow{font-size:11.5px; text-transform:uppercase; letter-spacing:.09em; color:var(--gold); font-weight:800;}
+.pagehead h2{font-size:26px; margin:4px 0 6px; color:var(--navy);}
+.pagehead p.desc{color:var(--ink-soft); font-size:14.5px; max-width:760px; margin:0;}
+
+.stat-row{display:flex; gap:14px; flex-wrap:wrap; margin:18px 0 26px;}
+.stat-card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+  padding:14px 18px; min-width:150px; flex:1; box-shadow:var(--shadow);
+}
+.stat-card .num{font-size:24px; font-weight:800; color:var(--navy);}
+.stat-card .label{font-size:12px; color:var(--ink-soft); margin-top:2px;}
+
+.home-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px; margin-top:8px;}
+.home-card{
+  background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px;
+  box-shadow:var(--shadow); cursor:pointer; transition:transform .12s ease, box-shadow .12s ease;
+}
+.home-card:hover{transform:translateY(-2px); box-shadow:0 6px 16px rgba(11,31,51,.12);}
+.home-card .tag{
+  display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; border-radius:6px;
+  background:var(--navy); color:var(--gold); font-weight:800; font-size:12px; margin-bottom:10px;
+}
+.home-card h3{margin:0 0 6px; font-size:15px; color:var(--navy);}
+.home-card p{margin:0; font-size:12.6px; color:var(--ink-soft);}
+.home-card .range{font-size:11px; color:var(--gold); font-weight:700; margin-top:8px;}
+
+.reg-card{
+  background:var(--card); border:1px solid var(--line); border-left:4px solid var(--navy3);
+  border-radius:var(--radius); padding:16px 18px; margin-bottom:14px; box-shadow:var(--shadow);
+  scroll-margin-top:16px;
+}
+.reg-card.done{border-left-color:var(--green);}
+.reg-card .reg-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-bottom:8px;}
+.reg-card .reg-num{font-family:"Courier New",monospace; font-weight:800; color:var(--navy); font-size:14px;}
+.reg-card h4{margin:2px 0 0; font-size:15.5px; color:var(--ink);}
+.reg-card .summary{font-size:13.6px; color:#33404c; margin:6px 0 0;}
+.reg-card ul.points{margin:10px 0 0; padding-left:18px;}
+.reg-card ul.points li{font-size:12.8px; color:var(--navy2); margin-bottom:4px;}
+.mark-btn{
+  border:1px solid var(--line); background:#fff; border-radius:7px; padding:5px 10px; font-size:11.5px;
+  cursor:pointer; color:var(--ink-soft); white-space:nowrap; font-weight:700;
+}
+.mark-btn.done{background:var(--green); color:#fff; border-color:var(--green);}
+
+.appendix-table{width:100%; border-collapse:collapse; margin-top:10px; font-size:13px;}
+.appendix-table th, .appendix-table td{border:1px solid var(--line); padding:9px 10px; text-align:left; vertical-align:top;}
+.appendix-table th{background:var(--navy); color:#fff; font-size:11.5px; text-transform:uppercase; letter-spacing:.04em;}
+.appendix-table tr:nth-child(even) td{background:#fbfbf7;}
+.appendix-letter{font-weight:800; color:var(--navy); font-family:"Courier New",monospace;}
+
+/* ---------- Flashcards ---------- */
+.fc-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:18px;}
+.fc-controls select, .fc-controls button{
+  padding:8px 12px; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:13px; cursor:pointer;
+}
+.fc-controls button.primary{background:var(--navy); color:#fff; border-color:var(--navy); font-weight:700;}
+.fc-controls .count{font-size:12.5px; color:var(--ink-soft); margin-left:auto;}
+
+.flash-stage{display:flex; justify-content:center; margin:10px 0 18px;}
+.flashcard{
+  width:100%; max-width:620px; min-height:220px; perspective:1400px; cursor:pointer;
+}
+.flashcard-inner{
+  position:relative; width:100%; height:100%; min-height:220px; text-align:center;
+  transition:transform .5s; transform-style:preserve-3d;
+}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.flashcard-face{
+  position:absolute; inset:0; backface-visibility:hidden; border-radius:14px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; padding:26px;
+  box-shadow:var(--shadow); border:1px solid var(--line);
+}
+.flashcard-face.front{background:var(--card);}
+.flashcard-face.back{background:var(--navy); color:#fff; transform:rotateY(180deg);}
+.flashcard-face .fc-cat{font-size:10.5px; text-transform:uppercase; letter-spacing:.08em; color:var(--gold); font-weight:800; margin-bottom:10px;}
+.flashcard-face .fc-text{font-size:17px; font-weight:600; line-height:1.5;}
+.flashcard-face.back .fc-text{font-weight:500; font-size:15.5px;}
+.flashcard-face .fc-hint{position:absolute; bottom:12px; font-size:11px; color:var(--ink-soft);}
+.flashcard-face.back .fc-hint{color:#9db3c8;}
+
+.fc-nav{display:flex; justify-content:center; gap:12px; margin-top:6px;}
+.fc-nav button{
+  padding:9px 16px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; font-size:13px; font-weight:700;
+}
+.fc-nav button.know{border-color:var(--green); color:var(--green);}
+.fc-nav button.dontknow{border-color:var(--red); color:var(--red);}
+.fc-progressbar{height:6px; border-radius:4px; background:var(--line); overflow:hidden; max-width:620px; margin:0 auto 6px;}
+.fc-progressbar .fill{height:100%; background:var(--gold);}
+
+/* ---------- Quiz ---------- */
+.quiz-setup{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:20px; box-shadow:var(--shadow); max-width:560px;}
+.quiz-setup label{display:block; font-size:12.5px; font-weight:700; color:var(--navy2); margin:12px 0 6px;}
+.quiz-setup select, .quiz-setup input{width:100%; padding:9px 10px; border-radius:8px; border:1px solid var(--line); font-size:13.5px;}
+.quiz-setup button{margin-top:18px; width:100%; padding:11px; border-radius:8px; border:none; background:var(--gold); color:var(--navy); font-weight:800; font-size:14px; cursor:pointer;}
+
+.quiz-progress{display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-soft); margin-bottom:8px;}
+.quiz-card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow);}
+.quiz-cat{font-size:10.5px; text-transform:uppercase; font-weight:800; letter-spacing:.06em; color:var(--gold);}
+.quiz-q{font-size:16.5px; font-weight:700; margin:8px 0 16px; color:var(--ink);}
+.quiz-choices{display:flex; flex-direction:column; gap:9px;}
+.quiz-choice{
+  text-align:left; padding:11px 14px; border-radius:9px; border:1px solid var(--line); background:#fff;
+  cursor:pointer; font-size:13.8px; display:flex; gap:10px; align-items:flex-start;
+}
+.quiz-choice .letter{
+  flex:0 0 22px; height:22px; border-radius:6px; background:var(--paper); border:1px solid var(--line);
+  display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:800; color:var(--ink-soft);
+}
+.quiz-choice:hover:not(.locked){background:#fbf7ea; border-color:var(--gold);}
+.quiz-choice.correct{background:#e7f5ec; border-color:var(--green); color:#1e5c39;}
+.quiz-choice.correct .letter{background:var(--green); color:#fff; border-color:var(--green);}
+.quiz-choice.incorrect{background:#fbe9e6; border-color:var(--red); color:#7a2c1f;}
+.quiz-choice.incorrect .letter{background:var(--red); color:#fff; border-color:var(--red);}
+.quiz-explain{margin-top:14px; padding:12px 14px; border-radius:9px; background:var(--navy); color:#eaf1f8; font-size:13px; display:none;}
+.quiz-footer{display:flex; justify-content:flex-end; margin-top:16px;}
+.quiz-footer button{padding:10px 18px; border-radius:8px; border:none; background:var(--navy); color:#fff; font-weight:700; cursor:pointer; font-size:13.5px;}
+.quiz-footer button:disabled{opacity:.4; cursor:not-allowed;}
+
+.quiz-results{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:26px; box-shadow:var(--shadow); text-align:center;}
+.quiz-results .score{font-size:44px; font-weight:800; color:var(--navy);}
+.quiz-results .score span{font-size:22px; color:var(--ink-soft);}
+.quiz-review{text-align:left; margin-top:20px;}
+.quiz-review-item{border-top:1px solid var(--line); padding:12px 0; font-size:13px;}
+.quiz-review-item.wrong .q-title::before{content:"✕ "; color:var(--red); font-weight:800;}
+.quiz-review-item.right .q-title::before{content:"✓ "; color:var(--green); font-weight:800;}
+.quiz-review-item .q-title{font-weight:700; margin-bottom:4px;}
+.quiz-review-item .q-ans{color:var(--ink-soft);}
+
+/* ---------- Checkride prep ---------- */
+.prep-block{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-bottom:16px; box-shadow:var(--shadow);}
+.prep-block h3{margin:0 0 10px; font-size:15.5px; color:var(--navy);}
+.prep-block ul{margin:0; padding-left:20px;}
+.prep-block li{font-size:13.4px; margin-bottom:7px; color:#33404c;}
+.prep-block p{font-size:13.6px; color:#33404c; margin:0;}
+.disclaimer{font-size:11.8px; color:var(--ink-soft); background:#fbf7ea; border:1px solid #ecdfb3; border-radius:8px; padding:10px 12px; margin-top:14px;}
+
+footer.appfoot{max-width:980px; margin:30px auto 0; padding:0 34px 40px; font-size:11.5px; color:var(--ink-soft);}
+
+@media(max-width:880px){
+  .sidebar{position:fixed; left:-300px; transition:left .2s; z-index:100; box-shadow:4px 0 20px rgba(0,0,0,.3);}
+  .sidebar.open{left:0;}
+  main{padding:20px 16px 70px;}
+  #menuBtn{display:flex !important;}
+}
+#menuBtn{
+  display:none; position:fixed; top:14px; left:14px; z-index:101; width:38px; height:38px; border-radius:9px;
+  background:var(--navy); color:#fff; border:none; align-items:center; justify-content:center; cursor:pointer; box-shadow:var(--shadow);
+}
+</style>
+</head>
+<body>
+
+<button id="menuBtn" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-badge">141</div>
+      <div class="brand-text">
+        <h1>Chief Instructor Prep</h1>
+        <p>Part 141 Pilot School Regulations</p>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#dce7f2" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" placeholder="Search regulations, keywords..." oninput="doSearch(this.value)" onfocus="doSearch(this.value)">
+      <div id="searchResults"></div>
+    </div>
+
+    <nav class="navlist">
+      <div class="nav-item" data-view="home" onclick="showView('home')">
+        <span class="tag">⌂</span> Dashboard
+      </div>
+
+      <div class="nav-section-label">14 CFR Part 141</div>
+      <div id="subpartNavHost"></div>
+      <div class="nav-item" data-view="appendices" onclick="showView('appendices')">
+        <span class="tag">Ap</span> Appendices A–M
+      </div>
+
+      <div class="nav-section-label">Checkride Ready</div>
+      <div class="nav-item" data-view="checkride" onclick="showView('checkride')">
+        <span class="tag">✈</span> Chief Instructor Checkride
+      </div>
+      <div class="nav-item" data-view="flashcards" onclick="showView('flashcards')">
+        <span class="tag">◆</span> Flashcards
+      </div>
+      <div class="nav-item" data-view="quiz" onclick="showView('quiz')">
+        <span class="tag">?</span> Quiz
+      </div>
+    </nav>
+  </aside>
+
+  <main>
+
+    <!-- HOME -->
+    <section class="view" id="view-home">
+      <div class="pagehead">
+        <div class="eyebrow">Overview</div>
+        <h2>Part 141 Chief Instructor Study Dashboard</h2>
+        <p class="desc">A complete, organized breakdown of 14 CFR Part 141 (Pilot Schools) built for chief pilot / chief instructor checkride prep, with flashcards and quizzes to help you memorize the numbers examiners actually ask about.</p>
+      </div>
+
+      <div class="stat-row" id="statRow"></div>
+
+      <h3 style="color:var(--navy); font-size:15px; margin:24px 0 10px;">Browse by Subpart</h3>
+      <div class="home-grid" id="homeGrid"></div>
+    </section>
+
+    <!-- SUBPART VIEWS injected here -->
+    <div id="subpartViewsHost"></div>
+
+    <!-- APPENDICES -->
+    <section class="view" id="view-appendices">
+      <div class="pagehead">
+        <div class="eyebrow">Curriculum Standards</div>
+        <h2>Appendices A – M</h2>
+        <p class="desc">Minimum curriculum, ground-training, and flight-training hour requirements for each Part 141 course. Every appendix prescribes the floor — a school's approved TCO can require more, never less.</p>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="appendix-table" id="appendixTable"></table>
+      </div>
+      <div class="disclaimer">Hour figures reflect the well-established headline minimums for each course. Always confirm exact figures against your school's approved Training Course Outline and the current appendix text, since some sub-requirements (night, cross-country, solo splits) vary by aircraft category/class.</div>
+    </section>
+
+    <!-- CHECKRIDE PREP -->
+    <section class="view" id="view-checkride">
+      <div class="pagehead">
+        <div class="eyebrow">Practical Test Prep</div>
+        <h2>Chief / Assistant Chief Instructor Checkride</h2>
+        <p class="desc" id="prepOverview"></p>
+      </div>
+      <div class="prep-block">
+        <h3>Knowledge Test — What Your POI Will Ask About</h3>
+        <ul id="prepKnowledge"></ul>
+      </div>
+      <div class="prep-block">
+        <h3>Practical / Oral Evaluation Areas</h3>
+        <ul id="prepPractical"></ul>
+      </div>
+      <div class="prep-block">
+        <h3>Prep Tips</h3>
+        <ul id="prepTips"></ul>
+      </div>
+      <div class="disclaimer">Reference: FAA Order 8900.1, Vol. 5, Ch. 12, Sec. 1 ("Conduct a Chief/Assistant Chief Instructor Practical Test for a 14 CFR Part 141 Pilot School") and Advisory Circular 141-1 ("Pilot School Certification"). Specific expectations vary by responsible Flight Standards office / POI — confirm current local practice before your checkride.</div>
+    </section>
+
+    <!-- FLASHCARDS -->
+    <section class="view" id="view-flashcards">
+      <div class="pagehead">
+        <div class="eyebrow">Memorize</div>
+        <h2>Flashcards</h2>
+        <p class="desc">Flip through the numbers and duties examiners love to quiz. Mark what you know to shrink the deck.</p>
+      </div>
+      <div class="fc-controls">
+        <select id="fcCategory" onchange="fcSetup()"></select>
+        <button class="primary" onclick="fcShuffle()">🔀 Shuffle</button>
+        <button onclick="fcReset()">Reset progress</button>
+        <span class="count" id="fcCount"></span>
+      </div>
+      <div class="fc-progressbar"><div class="fill" id="fcFill" style="width:0%"></div></div>
+      <div class="flash-stage">
+        <div class="flashcard" id="flashcard" onclick="fcFlip()">
+          <div class="flashcard-inner" id="flashcardInner">
+            <div class="flashcard-face front">
+              <div class="fc-cat" id="fcFrontCat"></div>
+              <div class="fc-text" id="fcFrontText"></div>
+              <div class="fc-hint">Tap to reveal answer</div>
+            </div>
+            <div class="flashcard-face back">
+              <div class="fc-cat" id="fcBackCat">ANSWER</div>
+              <div class="fc-text" id="fcBackText"></div>
+              <div class="fc-hint">Tap to flip back</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="fc-nav">
+        <button class="dontknow" onclick="fcMark(false)">✕ Still learning</button>
+        <button onclick="fcSkip()">Skip →</button>
+        <button class="know" onclick="fcMark(true)">✓ Know it</button>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section class="view" id="view-quiz">
+      <div class="pagehead">
+        <div class="eyebrow">Test Yourself</div>
+        <h2>Practice Quiz</h2>
+        <p class="desc">Multiple-choice questions pulled from every subpart and the appendix hour tables. Review explanations after each answer.</p>
+      </div>
+
+      <div id="quizSetup" class="quiz-setup">
+        <label>Category</label>
+        <select id="quizCategory"></select>
+        <label>Number of questions</label>
+        <select id="quizCount">
+          <option value="10">10 questions</option>
+          <option value="20" selected>20 questions</option>
+          <option value="40">40 questions</option>
+          <option value="999">All available</option>
+        </select>
+        <button onclick="quizStart()">Start Quiz</button>
+      </div>
+
+      <div id="quizPlay" style="display:none;">
+        <div class="quiz-progress">
+          <span id="quizPos"></span>
+          <span id="quizScoreLive"></span>
+        </div>
+        <div class="quiz-card">
+          <div class="quiz-cat" id="quizCat"></div>
+          <div class="quiz-q" id="quizQ"></div>
+          <div class="quiz-choices" id="quizChoices"></div>
+          <div class="quiz-explain" id="quizExplain"></div>
+          <div class="quiz-footer"><button id="quizNextBtn" onclick="quizNext()" disabled>Next →</button></div>
+        </div>
+      </div>
+
+      <div id="quizResults" style="display:none;">
+        <div class="quiz-results">
+          <div style="font-size:12.5px; color:var(--ink-soft); text-transform:uppercase; letter-spacing:.06em; font-weight:800;">Final Score</div>
+          <div class="score"><span id="quizFinalScore"></span><span id="quizFinalTotal"></span></div>
+          <div id="quizFinalPct" style="color:var(--ink-soft); font-size:13.5px; margin-top:6px;"></div>
+          <button onclick="quizRestart()" style="margin-top:18px; padding:10px 20px; border-radius:8px; border:none; background:var(--gold); color:var(--navy); font-weight:800; cursor:pointer;">Take Another Quiz</button>
+          <div class="quiz-review" id="quizReview"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="appfoot">
+  Built from 14 CFR Part 141 (current as of July 2026), FAA Order 8900.1 Vol. 5 Ch. 12 Sec. 1, and AC 141-1. Study aid only — always confirm current regulatory text at ecfr.gov before your checkride.
+</footer>
+
+<script id="app-data" type="application/json">{"subparts": [{"id": "A", "title": "General", "range": "141.1 \u2013 141.29", "blurb": "Certification basics: who needs a certificate, how it's obtained, ratings available, duration, and general operating limits.", "sections": [{"num": "141.1", "title": "Applicability", "summary": "This part prescribes the requirements for issuing pilot school certificates, provisional pilot school certificates, and associated ratings, plus the general operating rules for certificate/rating holders. (Powered-lift training additionally follows Part 194.)", "points": ["Part 141 = certification standard for pilot schools (as opposed to Part 61, which governs individual instruction without a certificated school)."]}, {"num": "141.3", "title": "Certificate required", "summary": "No person may operate as a certificated pilot school without \u2014 or in violation of \u2014 a pilot school certificate or provisional pilot school certificate issued under this part.", "points": []}, {"num": "141.5", "title": "Requirements for a pilot school certificate", "summary": "The FAA may issue a full pilot school certificate if, within the 24 calendar months before application, the applicant: completes the application; has held a provisional certificate; meets Subparts A\u2013C requirements; has an 80% or higher first-attempt pass rate on knowledge tests, practical tests, and end-of-course tests; and has graduated at least 10 different people from its approved courses.", "points": ["\u2605 80% first-attempt pass rate (knowledge, practical, and end-of-course tests) \u2014 required for full certificate.", "\u2605 At least 10 different graduates required.", "\u2605 Look-back window: 24 calendar months."]}, {"num": "141.7", "title": "Provisional pilot school certificate", "summary": "Issued to an applicant meeting Subparts A, B, and C, but who has not yet met the recent training-activity (pass-rate/graduate) requirements of \u00a7141.5(d). It's the 'starter' certificate before a school proves its track record.", "points": []}, {"num": "141.9", "title": "Examining authority", "summary": "The FAA issues examining authority to a school for a training course if the school and course meet Subpart D. Examining authority lets a school's own graduates skip the FAA knowledge/practical test.", "points": []}, {"num": "141.11", "title": "Pilot school ratings", "summary": "Lists the courses a school may be rated to conduct: (1) Certification & rating courses (Appendices A\u2013J) \u2014 recreational, private, commercial, instrument, ATP, flight instructor, flight instructor-instrument, ground instructor, additional category/class rating, and type rating courses; (2) Special preparation courses (Appendix K) \u2014 refresher courses, ag operations, external-load, special ops, test pilot, ATP CTP, and CFI enhanced qualification; (3) Pilot ground school course (Appendix L); (4) Combined Private + Instrument course (Appendix M).", "points": ["Memorize the 4 rating categories and which appendix maps to each."]}, {"num": "141.13", "title": "Application for issuance, amendment, or renewal", "summary": "Applications must be made on the prescribed form/manner. Applications for issuance or amendment must include two copies of each proposed training course curriculum.", "points": []}, {"num": "141.17", "title": "Duration of certificate and examining authority", "summary": "A pilot/provisional school certificate expires: on the last day of the 24th calendar month after issuance; on any change of school ownership (unless amendment is applied for within 30 days with no facility/personnel/course change); on any change in the certificated facilities; or upon FAA notice that the school failed for more than 60 days to maintain required facilities, aircraft, or personnel for any approved course. Examining authority expires when the school certificate expires, is surrendered, suspended, or revoked.", "points": ["\u2605 24 calendar months = standard certificate duration.", "\u2605 30 days to apply for an ownership-change amendment.", "\u2605 60+ days without required facilities/aircraft/personnel = certificate in jeopardy."]}, {"num": "141.18", "title": "Carriage of narcotic drugs, marijuana, and depressant/stimulant substances", "summary": "Knowingly permitting a school-owned/leased aircraft to be used in violation of \u00a791.19(a) is grounds for suspension or revocation of the school certificate.", "points": []}, {"num": "141.19", "title": "Display of certificate", "summary": "The certificate must be displayed in a place normally accessible to the public and unobscured, and made available for inspection to the Administrator, an NTSB representative, or a law enforcement officer.", "points": []}, {"num": "141.21", "title": "Inspections", "summary": "Certificate holders must allow the Administrator to inspect personnel, facilities, equipment, and records to verify eligibility and compliance with the Federal Aviation Act and FARs.", "points": []}, {"num": "141.23", "title": "Advertising limitations", "summary": "No false or misleading statements about certification/ratings; advertising must clearly differentiate Part 141-approved courses from non-approved courses; certification signage must be promptly removed from vacated premises or when the certificate expires/is surrendered/suspended/revoked.", "points": []}, {"num": "141.25", "title": "Business office and operations base", "summary": "Each school must maintain a principal business office (with adequate facilities/equipment for records) that isn't shared with another pilot school. A location change requires written notice to the responsible Flight Standards office \u2265 30 days before the move, with any needed TCO amendments. Training may occur at another operations base only if the FAA has inspected/approved it and the course is approved for use there.", "points": ["\u2605 30-day advance written notice for relocation."]}, {"num": "141.26", "title": "Training agreements", "summary": "A Part 142 training center may provide training/testing/checking for a Part 141 school under a written training agreement, provided the arrangement and TCO are FAA-approved and student records are forwarded to become part of the permanent record. A school providing flight training for a university under a \u00a761.169 letter of authorization must have a training agreement with that institution.", "points": []}, {"num": "141.27", "title": "Renewal of certificates and ratings", "summary": "A pilot school may apply for renewal within 30 days preceding its expiration month; renewal (another 24 calendar months) requires the FAA to find personnel, aircraft, facilities/airport, approved courses, training records, and recent training quality all meet Part 141. A school that doesn't qualify for renewal may instead apply for a provisional certificate. A provisional certificate generally can't be renewed (except a former provisional school may apply for a new provisional certificate after a 180-day gap); a provisional school may upgrade to a full certificate once it meets \u00a7141.5.", "points": ["\u2605 Renewal window: 30 days before expiration.", "\u2605 180-day gap before a lapsed provisional school can reapply."]}, {"num": "141.29", "title": "[Reserved]", "summary": "Reserved \u2014 no current content.", "points": []}]}, {"id": "B", "title": "Personnel, Aircraft, and Facilities Requirements", "range": "141.31 \u2013 141.45", "blurb": "The heart of the chief-instructor checkride: qualifications for chief instructor, assistant chief instructor, and check instructor, plus aircraft/airport/facility standards.", "sections": [{"num": "141.31", "title": "Applicability", "summary": "Prescribes personnel and aircraft requirements, and the facilities a school must have on a continuous basis. 'Continuous use' means ownership or a written lease covering at least 6 calendar months beyond the date of the certification/renewal application.", "points": ["\u2605 Continuous use = ownership or lease valid \u2265 6 calendar months past the application date."]}, {"num": "141.33", "title": "Personnel", "summary": "Schools must have adequate qualified personnel: CFIs, ground instructors, or commercial pilots with lighter-than-air ratings, plus a chief instructor for each approved course. Non-teaching staff (dispatchers, line/service personnel) must be instructed in their duties. Each instructor must hold the appropriate certificate/ratings for the course and aircraft. ATP CTP instructors need an ATP with airplane multiengine class rating, 2 years PIC experience under specified Part 91K/135/121 operations, and (if using a simulator) training/evaluation within the preceding 12 months. A school must designate a chief instructor (\u00a7141.35) for each course, may designate an assistant chief instructor (\u00a7141.36), and may designate a check instructor (\u00a7141.37) once enrollment reaches at least 10 students. One person may hold multiple positions if qualified for each.", "points": ["\u2605 Check instructor requires school enrollment of at least 10 students.", "\u2605 A single person can be chief instructor, assistant chief instructor, and check instructor simultaneously if qualified for each role."]}, {"num": "141.34", "title": "Employment of former FAA employees", "summary": "A school may not knowingly employ (as an FAA-facing agent/representative) a former Flight Standards aviation safety inspector within 2 years of that person having directly overseen inspection of the school's operations \u2014 an anti-revolving-door / conflict-of-interest rule. (Grandfathered for employees hired before Oct. 21, 2011.)", "points": ["\u2605 2-year 'cooling off' period for former FSDO inspectors who oversaw the school."]}, {"num": "141.35", "title": "Chief instructor qualifications", "summary": "To be a chief instructor for a course, a person must: hold a commercial or ATP certificate (plus current flight instructor certificate, except for lighter-than-air-only courses) with appropriate category/class/instrument ratings; meet \u00a761.57 recent PIC experience; pass a knowledge test on teaching methods, the AIM, Parts 61/91/141, and the course's objectives/completion standards; pass a proficiency test on instructional skills and the course's flight maneuvers; and meet the experience minimums below (40% of hours for glider/balloon/airship courses).", "points": ["\u2605 PRIVATE/RECREATIONAL course chief instructor: 1,000 hrs PIC, plus primary instruction experience of 2 yrs & 500 flight hrs OR 1,000 flight hrs (as CFI or military instructor).", "\u2605 INSTRUMENT course chief instructor: 100 hrs actual/simulated instrument time, 1,000 hrs PIC, plus instrument-instruction experience of 2 yrs & 250 flight hrs OR 400 flight hrs.", "\u2605 ALL OTHER courses (commercial, ATP, CFI, etc.) chief instructor: 2,000 hrs PIC, plus instruction experience of 3 yrs & 1,000 flight hrs OR 1,500 flight hrs.", "\u2605 GROUND SCHOOL chief instructor: 1 year of experience as a ground instructor at a certificated pilot school.", "\u2605 Glider/balloon/airship chief instructor only needs 40% of the (b)/(d) hour minimums."]}, {"num": "141.36", "title": "Assistant chief instructor qualifications", "summary": "Same certificate/knowledge-test/proficiency-test structure as chief instructor (\u00a7141.35(a)), but at roughly half the experience minimums.", "points": ["\u2605 PRIVATE/RECREATIONAL assistant chief: 500 hrs PIC, plus 1 yr & 250 flight hrs OR 500 flight hrs instruction experience.", "\u2605 INSTRUMENT assistant chief: 50 hrs actual/simulated instrument time, 500 hrs PIC, plus 1 yr & 125 flight hrs OR 200 flight hrs instrument-instruction experience.", "\u2605 ALL OTHER courses assistant chief: 1,000 hrs PIC, plus 1.5 yrs & 500 flight hrs OR 750 flight hrs instruction experience.", "\u2605 GROUND SCHOOL assistant chief: 6 months of ground-instructor experience at a certificated pilot school.", "\u2605 Glider/balloon/airship assistant chief only needs 40% of the (b)/(d) hour minimums."]}, {"num": "141.37", "title": "Check instructor qualifications", "summary": "A check instructor conducts stage checks, end-of-course tests, and instructor proficiency checks. Must pass a test given by the chief instructor on teaching methods, AIM, Parts 61/91/141, and the course's objectives/completion standards. For flight-related checks: hold commercial/ATP + current CFI certificate with appropriate ratings, meet \u00a761.57 recency, and pass a proficiency test (given by the chief or assistant chief instructor) on the course maneuvers. For ground-related checks: hold a current flight or ground instructor certificate with appropriate ratings (or commercial pilot w/ LTA rating for lighter-than-air courses). Must be designated in writing by the chief instructor AND approved by the responsible Flight Standards office. A check instructor may NOT check a student for whom they served as the principal instructor or whom they recommended for the check/test (independence requirement).", "points": ["\u2605 Designation chain: chief instructor designates in writing \u2192 responsible Flight Standards office approves.", "\u2605 Conflict-of-interest rule: can't check your own recommended/primary student."]}, {"num": "141.38", "title": "Airports", "summary": "Schools must have continuous use of each training airport. Runways must permit a normal takeoff/landing at max certificated gross weight under: winds \u2264 5 mph, temps at the mean high for the hottest month, manufacturer-recommended power/gear/flap settings, smooth transition to best-rate climb without exceptional skill, and clearing obstacles by \u2265 50 ft on takeoff. Wind indicator required at each runway end; traffic direction indicator required if no tower/UNICOM. Night training airports need permanent runway lights (nonpermanent/shoreline lighting allowed for seaplane bases if FAA-approved).", "points": ["\u2605 5 mph max wind / 50 ft obstacle clearance are the classic memorization numbers."]}, {"num": "141.39", "title": "Aircraft", "summary": "Training/solo aircraft must be U.S. civil aircraft (or, for schools based/training outside the U.S., U.S. or foreign-registry) with a standard, primary, or light-sport special airworthiness certificate; maintained/inspected under Part 91 Subpart E for-hire standards; equipped with dual controls reachable from both pilot stations; and IFR-equipped/maintained if used for IFR en route/approach training.", "points": []}, {"num": "141.41", "title": "Full flight simulators, flight training devices, aviation training devices, and training aids", "summary": "FFS/FTDs used for training credit must be qualified under Part 60 and approved by the Administrator for the specific tasks/maneuvers. Aviation training devices (basic/advanced) must be evaluated, qualified, and approved by the Administrator. All training aids/equipment listed in the TCO must be accurate and relevant.", "points": []}, {"num": "141.43", "title": "Pilot briefing areas", "summary": "Schools need continuous use of a briefing area at each originating airport: shelters waiting students, is arranged/equipped for briefings, and (for instrument/commercial courses) has private landline/telephone communication to the nearest Flight Service Station \u2014 unless the briefing area and FSS are co-located and readily accessible. The area may not be shared with another school while in use.", "points": []}, {"num": "141.45", "title": "Ground training facilities", "summary": "Instructional spaces must be heated, lighted, and ventilated per local codes, and located so students aren't distracted by other rooms or airport operations \u2014 except internet-based courses, which instead must maintain a permanent business location and phone number.", "points": []}]}, {"id": "C", "title": "Training Course Outline and Curriculum", "range": "141.51 \u2013 141.57", "blurb": "How a Training Course Outline (TCO) gets approved and what it must contain \u2014 core chief-instructor administrative territory.", "sections": [{"num": "141.51", "title": "Applicability", "summary": "Prescribes curriculum and course outline requirements for certificate/rating issuance.", "points": []}, {"num": "141.53", "title": "Approval procedures for a training course: General", "summary": "Applicant must get Administrator approval of each course outline. Applications (initial or amended) go in duplicate to the responsible Flight Standards office, submitted \u2265 30 days before training under the new/amended course begins; amendments need 2 copies. Internet-based courses have added rules: amendments identified by page/date/screen (minor edits don't need pre-approval if FAA is notified within 30 days); FAA needs remote log-in/monitoring access; and the school must maintain security covering integrity, authentication, confidentiality, availability, and access control.", "points": ["\u2605 30-day advance submission for new/amended TCOs.", "\u2605 Applications submitted in duplicate (2 copies)."]}, {"num": "141.55", "title": "Training course: Contents", "summary": "Each course must meet the minimum curriculum and (with narrow exceptions) minimum ground/flight time requirements of the applicable appendix. The TCO must describe: ground training rooms (size/capacity); training aids/equipment; simulators/FTDs used; airports and their facilities; aircraft/special equipment per phase; instructor qualifications; and a full training syllabus (prerequisites, detailed lesson objectives/standards/time, expected student accomplishments, stage standards, and the checks/tests used to measure progress). A school with \u226524 consecutive months as a certificated Part 141 school may get INITIAL approval (up to 24 months) for a course that doesn't meet minimum time requirements, provided it specifies planned times, does not seek/hold examining authority for that course, and uses an FAA inspector or non-employee examiner for tests. FINAL approval (no time limit) for a below-minimum-time course requires \u226524 months of initial approval, \u226510 students trained/recommended in the preceding 24 months with \u226580% first-attempt pass rate (tested by an FAA inspector or non-employee examiner), and (again) no examining authority.", "points": ["\u2605 Initial approval for a below-minimum-hours course: up to 24 months.", "\u2605 Final approval requires 24 months' initial approval + 10 students + 80% first-attempt pass rate.", "\u2605 A below-minimum-hours course can NEVER hold examining authority."]}, {"num": "141.57", "title": "Special curricula", "summary": "A school may apply to conduct a special training course not covered by the appendices, if it can show the course achieves pilot proficiency equivalent to an appendix-based course or to Part 61 requirements.", "points": []}]}, {"id": "D", "title": "Examining Authority", "range": "141.61 \u2013 141.67", "blurb": "The rules that let a school's graduates skip the FAA knowledge/practical test \u2014 heavily tested because it hinges on pass-rate recordkeeping the chief instructor owns.", "sections": [{"num": "141.61", "title": "Applicability", "summary": "Prescribes requirements for issuance of examining authority and its privileges/limitations.", "points": []}, {"num": "141.63", "title": "Examining authority qualification requirements", "summary": "INITIAL examining authority requires: prescribed application; holding the pilot school certificate/rating; having held that rating \u226524 consecutive calendar months; the course must meet minimum time requirements (never a below-minimum-time course); and within the preceding 24 months, \u226510 students trained/recommended with \u226590% first-attempt pass rate on required tests (given by an FAA inspector or non-employee examiner). To RETAIN (renew) examining authority: prescribed renewal application; hold the certificate/rating; held the rating \u226524 calendar months; and course still meets minimum time requirements.", "points": ["\u2605 90% first-attempt pass rate for examining authority (vs. 80% for basic certification under \u00a7141.5).", "\u2605 24 consecutive calendar months holding the rating before applying.", "\u2605 10 students trained/recommended in the preceding 24 months."]}, {"num": "141.65", "title": "Privileges", "summary": "A school with examining authority may recommend a course graduate for the appropriate certificate/rating without that person taking the FAA knowledge or practical test.", "points": []}, {"num": "141.67", "title": "Limitations and reports", "summary": "To bypass FAA testing, the graduate must have: completed a course for which the school holds examining authority; satisfactorily completed all curriculum requirements (transfer students may get credit for prior Part 141 training, capped at half the receiving school's curriculum requirements, verified by a knowledge/proficiency test and documented in the training record). School tests must be FAA-approved and at least equal in scope/depth/difficulty to Part 61 tests. A school must NOT use a test it knows or is told may be compromised. Schools must maintain a chronological record of every temporary airman certificate issued (date, student info, course, tester, cert/rating type, date sent to FAA) plus supporting documents, retained 1 year and surrendered to the FAA if examining authority ends. Except for schools with an airman certification representative, the school must submit the graduate's file to the FAA for permanent certificate processing upon passing.", "points": ["\u2605 Transfer credit cap: no more than 50% of the receiving school's curriculum.", "\u2605 Examining-authority records retained for 1 year."]}]}, {"id": "E", "title": "Operating Rules", "range": "141.71 \u2013 141.95", "blurb": "Day-to-day operating rules \u2014 including \u00a7141.85 (Chief Instructor Responsibilities) and \u00a7141.87 (Change of Chief Instructor), the two sections most directly 'about' the chief instructor job.", "sections": [{"num": "141.71", "title": "Applicability", "summary": "Prescribes the operating rules for certificated/provisional pilot schools.", "points": []}, {"num": "141.73", "title": "Privileges", "summary": "A school may advertise and conduct approved courses per its certificate/ratings. A school with examining authority may recommend graduates for certificates/ratings without FAA testing, provided the course is approved and meets minimum training-time requirements.", "points": []}, {"num": "141.75", "title": "Aircraft requirements", "summary": "Every training/solo aircraft must carry a pretakeoff/prelanding checklist and the manufacturer's operator's handbook (or copies for each student using the aircraft).", "points": []}, {"num": "141.77", "title": "Limitations", "summary": "A school may not issue a graduation certificate or recommend a student for a certificate/rating unless the student completed the training and passed required final tests, and generally must complete ALL curriculum requirements. Transfer/prior-training credit is capped: 50% of flight-training requirements (or 50% of aeronautical-knowledge requirements) if verified by a test AND the prior training was Part 141/142-approved; only 25% if the prior training was NOT from a Part 141/142-approved source. Prior training must be certified in the student's record (kind/amount of training, stage check/end-of-course results).", "points": ["\u2605 Credit caps: 50% max if prior training was Part 141/142-approved; 25% max if it wasn't."]}, {"num": "141.79", "title": "Flight training", "summary": "Only a certificated flight instructor (or LTA-rated commercial pilot) with the required ratings/qualifications in the TCO may give flight training. A student pilot's first solo from an airport needs a present CFI/qualified instructor's approval. Each chief instructor and assistant chief instructor must complete an approved refresher syllabus (ground and/or flight) or an approved CFI refresher course at least once every 12 calendar months. Each instructor assigned to a flight course must, BEFORE training students: be briefed on course objectives/standards, and pass an initial proficiency check in each make/model used; and thereafter pass a RECURRENT proficiency check every 12 calendar months (measured from the month of the last check), administered by the chief instructor, assistant chief instructor, or check instructor.", "points": ["\u2605 12 calendar months: chief/assistant chief instructor refresher training AND instructor recurrent proficiency checks \u2014 the single most-tested number in Part 141.", "\u2605 Initial proficiency check required before an instructor may train students in a given make/model."]}, {"num": "141.81", "title": "Ground training", "summary": "Ground instructors must generally hold a flight or ground instructor certificate (or LTA commercial pilot certificate) with the appropriate rating. An unqualified person may still teach ground training if the chief instructor finds them qualified AND the training is given under direct supervision of the chief or assistant chief instructor present at the facility. No instructor may teach a ground course until briefed on its objectives/standards by the chief instructor, assistant chief instructor, or check instructor.", "points": []}, {"num": "141.83", "title": "Quality of training", "summary": "Schools must comply with their approved TCO and maintain training quality sufficient to meet the \u00a7141.5(d) pass-rate standard; failure to do so can be grounds for suspension/revocation. Schools must let the FAA administer any knowledge test, practical test, stage check, or end-of-course test to students on request. An FAA-administered stage check/end-of-course test on a student who hasn't finished the course is based on the school's approved standards; a full knowledge/practical test on a graduate is based on the FAA-approved areas of operation.", "points": []}, {"num": "141.85", "title": "Chief instructor responsibilities", "summary": "THE key section for this checkride. The chief instructor is responsible for: (1) certifying each student's training record, graduation certificate, stage-check/end-of-course reports, and course-completion recommendation (delegable to an assistant chief or recommending instructor); (2) ensuring each CFI/ground instructor/LTA commercial pilot passes an INITIAL proficiency check before being assigned instructing duties, and a RECURRENT check every 12 calendar months thereafter; (3) ensuring each student completes required stage checks and end-of-course tests per the TCO; and (4) maintaining training techniques, procedures, and standards acceptable to the Administrator. The chief instructor (or an assistant chief instructor) must be available at the school \u2014 or reachable by phone/radio/electronic means \u2014 whenever training is being given. The chief instructor MAY delegate stage-check, end-of-course-test, and instructor-proficiency-check authority to an assistant chief instructor or check instructor.", "points": ["\u2605 Four core chief-instructor duties: certify records \u2192 ensure instructor proficiency checks \u2192 ensure student stage checks/EOC tests \u2192 maintain acceptable training standards.", "\u2605 Must be available (in person or by phone/radio) whenever training is occurring.", "\u2605 Can delegate checking authority, but NOT the underlying responsibility."]}, {"num": "141.87", "title": "Change of chief instructor", "summary": "On a chief-instructor change, the school must immediately give the responsible Flight Standards office written notice. It may continue training WITHOUT a chief instructor for up to 60 days while a replacement is designated/approved, during which stage checks/EOC tests may be given by the assistant chief instructor, check instructor, an FAA inspector, or an examiner. After 60 days with no chief instructor, the school must cease operations and surrender its certificate \u2014 reinstatement requires designating/approving a new chief instructor, showing it still meets the \u00a7141.27(a)(2) renewal standard, and applying for reinstatement.", "points": ["\u2605 60-day grace period without a chief instructor before the certificate must be surrendered \u2014 a classic exam number."]}, {"num": "141.89", "title": "Maintenance of personnel, facilities, and equipment", "summary": "A school may not train a student in an approved course unless every airport/aircraft/facility used meets the TCO and Part 141 standards, and every chief instructor/assistant chief instructor/check instructor/instructor meets the TCO's and Part 141's qualification standards (subject to the \u00a7141.87 chief-instructor-vacancy exception).", "points": []}, {"num": "141.91", "title": "Satellite bases", "summary": "A school may train at a base other than its main operations base if: an assistant chief instructor is designated for the satellite base and available there (or by phone/radio/electronic means) during training; the airport/facilities/personnel meet Subpart B and the TCO; instructors are under direct supervision of the chief or assistant chief instructor, readily available per \u00a7141.85(b); and the responsible Flight Standards office is notified in writing if satellite training runs more than 7 consecutive days.", "points": ["\u2605 7 consecutive days = trigger for written satellite-base notification."]}, {"num": "141.93", "title": "Enrollment", "summary": "At enrollment, a school must give each student: a certificate of enrollment (course name + enrollment date); a copy of the training syllabus; and (except for internet-based courses) a copy of the school's safety procedures/practices covering weather minimums, ramp taxi procedures, fire precautions, redispatch after unprogrammed landings, aircraft discrepancy/return-to-service handling, securing aircraft, fuel reserves, traffic avoidance, minimum altitudes/emergency landing instructions, and practice-area use. Schools must maintain a monthly enrollment listing per course.", "points": []}, {"num": "141.95", "title": "Graduation certificate", "summary": "A school must issue a graduation certificate to each student completing an approved course, containing: school name/certificate number; graduate's name; course name; graduation date; a statement of satisfactory completion of every required stage (including tests); the chief instructor's certification; and a statement of the cross-country training received. Internet-based course certificates need a unique alphanumeric identifier code.", "points": []}]}, {"id": "F", "title": "Records", "range": "141.101", "blurb": "One section \u2014 but a favorite oral-exam target, since the chief instructor certifies every record.", "sections": [{"num": "141.101", "title": "Training records", "summary": "Schools must keep a current, accurate record for each enrolled student: enrollment date; a chronological log of course attendance, subjects, and flight operations, plus test names/grades; and the date of graduation, termination, or transfer (internet-based graduates: retain the graduation certificate ID code). A student's logbook does NOT satisfy this requirement \u2014 a separate school record is required. Whenever a student graduates, terminates, or transfers, the CHIEF INSTRUCTOR must certify the record. Records must be retained \u2265 1 year from graduation/termination/transfer, and a copy must be made available to the student on request.", "points": ["\u2605 Student logbook \u2260 the required school training record \u2014 they're two separate things.", "\u2605 Chief instructor personally certifies the record at graduation/termination/transfer.", "\u2605 1-year minimum retention."]}]}], "appendices": [{"letter": "A", "title": "Recreational Pilot Certification Course", "ground": "18/20 hrs (per category)", "flight": "18/20 hrs total incl. solo", "notes": "Category/class-specific minimums; lowest-hour certification course in Part 141."}, {"letter": "B", "title": "Private Pilot Certification Course", "ground": "35 hrs", "flight": "35 hrs total (20 hrs dual incl. 3 hrs XC & 3 hrs night; 5 hrs solo, airplane single-engine example)", "notes": "Part 141 private minimum (35 hrs) is 5 hours less than the Part 61 minimum (40 hrs)."}, {"letter": "C", "title": "Instrument Rating Course", "ground": "30 hrs", "flight": "35 hrs of instrument flight training", "notes": "Covers airplane, helicopter, or powered-lift instrument privileges as applicable."}, {"letter": "D", "title": "Commercial Pilot Certification Course", "ground": "35 hrs (airplane/powered-lift)", "flight": "120 hrs total (e.g., 55 hrs dual + 10 hrs solo/PIC-with-instructor for single-engine airplane, plus other required time)", "notes": "Classic 'minimum-time' 141 pipeline = 35 (Private) + 35 (Instrument) + 120 (Commercial) = 190 total hours."}, {"letter": "E", "title": "Airline Transport Pilot Certification Course", "ground": "40 hrs", "flight": "25 hrs (\u226515 hrs must be instrument flight training)", "notes": "Builds on an existing commercial/instrument foundation; ATP-CTP is a separate Appendix K course."}, {"letter": "F", "title": "Flight Instructor Certification Course", "ground": "40 hrs (initial CFI); 20 hrs (additional rating)", "flight": "25 hrs (airplane rating)", "notes": "Chief instructor for this course needs the 'all other courses' 2,000-hr PIC tier under \u00a7141.35(d)."}, {"letter": "G", "title": "Flight Instructor \u2013 Instrument Certification Course", "ground": "Per TCO", "flight": "15 hrs in approved areas of operation", "notes": "For airplane, helicopter, or powered-lift CFI-Instrument rating as appropriate."}, {"letter": "H", "title": "Ground Instructor Certification Course", "ground": "20 hrs (initial); 10 hrs (additional rating)", "flight": "N/A (ground-only course)", "notes": "Chief instructor for a ground course only needs 1 year of ground-instructor experience under \u00a7141.35(e)."}, {"letter": "I", "title": "Additional Aircraft Category and/or Class Rating Course", "ground": "Per TCO", "flight": "Per TCO, category/class-specific", "notes": "For pilots adding a category/class to an existing certificate."}, {"letter": "J", "title": "Aircraft Type Rating Course (other than ATP)", "ground": "Per TCO", "flight": "Per TCO, type-specific", "notes": "Used for type ratings issued outside the ATP certification course."}, {"letter": "K", "title": "Special Preparation Courses", "ground": "Per TCO", "flight": "Per TCO", "notes": "Umbrella appendix for: pilot/CFI/ground-instructor refresher courses, agricultural operations, rotorcraft external-load, special operations, test pilot, ATP CTP, and CFI enhanced qualification training."}, {"letter": "L", "title": "Pilot Ground School Course", "ground": "Per TCO", "flight": "N/A (ground-only)", "notes": "Stand-alone ground school not tied to a specific flight course."}, {"letter": "M", "title": "Combined Private Pilot Certification and Instrument Rating Course", "ground": "Combined per TCO", "flight": "Combined per TCO", "notes": "Lets a school run Private + Instrument as one integrated curriculum."}], "flashcards": [{"cat": "Instructor Qualifications", "front": "Chief instructor experience \u2014 Private/Recreational course (\u00a7141.35(b))", "back": "1,000 hrs PIC; plus primary instruction experience of 2 yrs & 500 flight hrs OR 1,000 flight hrs"}, {"cat": "Instructor Qualifications", "front": "Chief instructor experience \u2014 Instrument course (\u00a7141.35(c))", "back": "100 hrs actual/simulated instrument time; 1,000 hrs PIC; plus instrument-instruction experience of 2 yrs & 250 flight hrs OR 400 flight hrs"}, {"cat": "Instructor Qualifications", "front": "Chief instructor experience \u2014 All other courses, e.g. Commercial/ATP/CFI (\u00a7141.35(d))", "back": "2,000 hrs PIC; plus instruction experience of 3 yrs & 1,000 flight hrs OR 1,500 flight hrs"}, {"cat": "Instructor Qualifications", "front": "Chief instructor \u2014 Ground school course (\u00a7141.35(e))", "back": "1 year of experience as a ground instructor at a certificated pilot school"}, {"cat": "Instructor Qualifications", "front": "Chief instructor \u2014 glider/balloon/airship course discount (\u00a7141.35(a)(6))", "back": "Only 40% of the normal (b)/(d) hour minimums are required"}, {"cat": "Instructor Qualifications", "front": "Assistant chief instructor experience \u2014 Private/Recreational (\u00a7141.36(b))", "back": "500 hrs PIC; plus 1 yr & 250 flight hrs OR 500 flight hrs instruction experience"}, {"cat": "Instructor Qualifications", "front": "Assistant chief instructor experience \u2014 Instrument (\u00a7141.36(c))", "back": "50 hrs actual/simulated instrument time; 500 hrs PIC; plus 1 yr & 125 flight hrs OR 200 flight hrs instrument-instruction experience"}, {"cat": "Instructor Qualifications", "front": "Assistant chief instructor experience \u2014 All other courses (\u00a7141.36(d))", "back": "1,000 hrs PIC; plus 1.5 yrs & 500 flight hrs OR 750 flight hrs instruction experience"}, {"cat": "Instructor Qualifications", "front": "Assistant chief instructor \u2014 Ground school course (\u00a7141.36(e))", "back": "6 months of ground-instructor experience at a certificated pilot school"}, {"cat": "Instructor Qualifications", "front": "Who designates a check instructor, and who must approve it? (\u00a7141.37(b))", "back": "The chief instructor designates in writing; the responsible Flight Standards office must approve"}, {"cat": "Instructor Qualifications", "front": "Can a check instructor test a student they personally instructed? (\u00a7141.37(c))", "back": "No \u2014 a check instructor may not conduct a stage check/EOC test for a student for whom they served as principal instructor or whom they recommended for the check"}, {"cat": "Instructor Qualifications", "front": "Minimum school enrollment to designate a check instructor (\u00a7141.33(d)(2))", "back": "At least 10 students enrolled at the time designation is sought"}, {"cat": "Certification & Renewal", "front": "How long does a pilot school certificate last? (\u00a7141.17(a)(1))", "back": "24 calendar months from the month of issuance"}, {"cat": "Certification & Renewal", "front": "First-attempt pass rate required for a FULL pilot school certificate (\u00a7141.5(d))", "back": "80% or higher on knowledge tests, practical tests, and end-of-course tests"}, {"cat": "Certification & Renewal", "front": "Minimum number of graduates required for a full certificate (\u00a7141.5(e))", "back": "At least 10 different people graduated from the school's approved courses"}, {"cat": "Certification & Renewal", "front": "Renewal application window (\u00a7141.27(a)(1))", "back": "Within 30 days preceding the month the certificate expires"}, {"cat": "Certification & Renewal", "front": "Gap required before a lapsed provisional school can reapply (\u00a7141.27(b)(3))", "back": "180 days since the last provisional certificate expired"}, {"cat": "Certification & Renewal", "front": "Notice period for relocating the principal business office (\u00a7141.25(d)(1))", "back": "Written notice \u2265 30 days before the move"}, {"cat": "Examining Authority", "front": "First-attempt pass rate required for INITIAL examining authority (\u00a7141.63(a)(5)(ii))", "back": "90% or higher (higher bar than the 80% needed for basic certification)"}, {"cat": "Examining Authority", "front": "How long must a school have held a rating before applying for examining authority? (\u00a7141.63(a)(3))", "back": "At least 24 consecutive calendar months"}, {"cat": "Examining Authority", "front": "Minimum students trained for examining-authority eligibility (\u00a7141.63(a)(5)(i))", "back": "At least 10 students trained and recommended for a certificate/rating within the preceding 24 calendar months"}, {"cat": "Examining Authority", "front": "Can a below-minimum-hours course ever hold examining authority? (\u00a7141.55(d)(3)/(e)(4))", "back": "No \u2014 never, whether under initial or final approval"}, {"cat": "Examining Authority", "front": "How long must examining-authority temporary-certificate records be retained? (\u00a7141.67(e)(3))", "back": "1 year, and surrendered to the FAA if examining authority ends"}, {"cat": "Examining Authority", "front": "Transfer-credit cap for a student moving between Part 141 schools (\u00a7141.67(b)(1))", "back": "No more than 50% of the receiving school's curriculum requirements"}, {"cat": "TCO & Curriculum", "front": "How far in advance must a new/amended TCO be submitted? (\u00a7141.53(b)(2))", "back": "At least 30 days before training under it is scheduled to begin"}, {"cat": "TCO & Curriculum", "front": "How many copies of a proposed TCO/curriculum must accompany an application? (\u00a7141.13(b))", "back": "Two copies"}, {"cat": "TCO & Curriculum", "front": "Max initial-approval period for a below-minimum-hours course (\u00a7141.55(d))", "back": "Up to 24 calendar months"}, {"cat": "TCO & Curriculum", "front": "Requirements for FINAL approval of a below-minimum-hours course (\u00a7141.55(e))", "back": "\u226524 months of prior initial approval, \u226510 students trained with \u226580% first-attempt pass rate, tested by an FAA inspector or non-employee examiner, and no examining authority"}, {"cat": "Chief Instructor Duties", "front": "How often must chief/assistant chief instructors complete refresher training? (\u00a7141.79(c))", "back": "At least once every 12 calendar months"}, {"cat": "Chief Instructor Duties", "front": "How often must an instructor pass a recurrent proficiency check? (\u00a7141.79(d)(2), \u00a7141.85(a)(2))", "back": "Every 12 calendar months after the month of the last check"}, {"cat": "Chief Instructor Duties", "front": "What must happen before an instructor can train students in a new course/aircraft? (\u00a7141.79(d)(1))", "back": "A briefing on course objectives/standards AND an initial proficiency check in that make/model"}, {"cat": "Chief Instructor Duties", "front": "List the 4 core chief-instructor responsibilities (\u00a7141.85(a))", "back": "1) Certify training records/graduation certificates/stage-check & EOC reports/course-completion recommendations 2) Ensure instructors pass initial + 12-month recurrent proficiency checks 3) Ensure students complete required stage checks/EOC tests 4) Maintain training standards acceptable to the Administrator"}, {"cat": "Chief Instructor Duties", "front": "Must the chief instructor always be physically on-site during training? (\u00a7141.85(b))", "back": "No \u2014 the chief or an assistant chief instructor must be available at the school OR reachable by phone/radio/electronic means"}, {"cat": "Chief Instructor Duties", "front": "Can the chief instructor delegate checking authority? (\u00a7141.85(c))", "back": "Yes \u2014 may delegate stage checks, EOC tests, and instructor proficiency checks to an assistant chief or check instructor (but not the underlying responsibility)"}, {"cat": "Chief Instructor Duties", "front": "How long can a school operate WITHOUT a chief instructor after a change? (\u00a7141.87(b))", "back": "Up to 60 days while awaiting designation/approval of a replacement"}, {"cat": "Chief Instructor Duties", "front": "Who may give stage checks/EOC tests during a chief-instructor vacancy? (\u00a7141.87(c))", "back": "The assistant chief instructor, the check instructor, an FAA inspector, or an examiner"}, {"cat": "Chief Instructor Duties", "front": "What happens after 60 days with no chief instructor? (\u00a7141.87(d))", "back": "The school must cease operations and surrender its certificate to the Administrator"}, {"cat": "Chief Instructor Duties", "front": "Satellite base: when must the FSDO get written notice? (\u00a7141.91(d))", "back": "If training at the satellite base runs more than 7 consecutive days"}, {"cat": "Chief Instructor Duties", "front": "Does a student's personal logbook satisfy the \u00a7141.101 training-record requirement?", "back": "No \u2014 the school must keep a separate, dedicated training record; the logbook does not suffice"}, {"cat": "Chief Instructor Duties", "front": "Who certifies a student's training record at graduation/termination/transfer? (\u00a7141.101(c))", "back": "The chief instructor"}, {"cat": "Chief Instructor Duties", "front": "How long must student training records be retained? (\u00a7141.101(d))", "back": "At least 1 year from graduation, termination, or transfer"}, {"cat": "Chief Instructor Duties", "front": "Credit cap for prior training NOT from a Part 141/142-approved source (\u00a7141.77(c)(3)/(4))", "back": "25% max (vs. 50% max if the prior training WAS Part 141/142-approved)"}, {"cat": "Facilities & Aircraft", "front": "Max wind condition for the runway-performance standard (\u00a7141.38(b)(1))", "back": "Not more than 5 mph"}, {"cat": "Facilities & Aircraft", "front": "Required obstacle clearance on takeoff (\u00a7141.38(b)(4)(ii))", "back": "At least 50 feet"}, {"cat": "Facilities & Aircraft", "front": "'Continuous use' of a facility/airport means what minimum lease/ownership term? (\u00a7141.31(b))", "back": "Ownership, or a written lease, covering at least 6 calendar months beyond the certification/renewal application date"}, {"cat": "Facilities & Aircraft", "front": "What documents must every training aircraft carry? (\u00a7141.75)", "back": "A pretakeoff/prelanding checklist and the manufacturer's operator's handbook (or copies)"}, {"cat": "Appendix Hours", "front": "Private Pilot course (Appendix B) minimum ground & flight hours", "back": "35 hours ground training / 35 hours flight training"}, {"cat": "Appendix Hours", "front": "Instrument Rating course (Appendix C) minimum ground & flight hours", "back": "30 hours ground training / 35 hours instrument flight training"}, {"cat": "Appendix Hours", "front": "Commercial Pilot course (Appendix D) minimum total flight hours", "back": "120 hours"}, {"cat": "Appendix Hours", "front": "Minimum-time path from zero to Commercial under Part 141", "back": "35 (Private) + 35 (Instrument) + 120 (Commercial) = 190 total hours"}, {"cat": "Appendix Hours", "front": "ATP course (Appendix E) minimum ground/flight hours", "back": "40 hours ground; 25 hours flight (of which \u226515 hrs must be instrument flight training)"}, {"cat": "Appendix Hours", "front": "Flight Instructor course (Appendix F) minimum ground hours \u2014 initial vs. additional rating", "back": "40 hours for an initial CFI certificate; 20 hours for an additional flight instructor rating"}, {"cat": "Appendix Hours", "front": "Ground Instructor course (Appendix H) minimum hours \u2014 initial vs. additional rating", "back": "20 hours initial; 10 hours for an additional ground instructor rating"}, {"cat": "Appendix Hours", "front": "Which appendix covers Special Preparation courses (refreshers, ag ops, external load, ATP-CTP, etc.)?", "back": "Appendix K"}, {"cat": "Appendix Hours", "front": "Which appendix covers the Combined Private + Instrument course?", "back": "Appendix M"}, {"cat": "Big Picture", "front": "What are the 6 subparts of Part 141?", "back": "A-General, B-Personnel/Aircraft/Facilities, C-TCO & Curriculum, D-Examining Authority, E-Operating Rules, F-Records"}, {"cat": "Big Picture", "front": "Which subpart contains \u00a7141.85 Chief Instructor Responsibilities and \u00a7141.87 Change of Chief Instructor?", "back": "Subpart E \u2014 Operating Rules"}, {"cat": "Big Picture", "front": "Which subpart contains chief/assistant chief/check instructor qualification standards?", "back": "Subpart B \u2014 Personnel, Aircraft, and Facilities Requirements (\u00a7\u00a7141.35\u2013141.37)"}, {"cat": "Big Picture", "front": "What must every chief-instructor knowledge test cover, per \u00a7\u00a7141.35/141.36/141.37?", "back": "Teaching methods; applicable AIM provisions; applicable Parts 61, 91, and 141; and the course's objectives/completion standards"}], "quiz": [{"cat": "Subpart A", "q": "Within what look-back period must an applicant meet the requirements for a full pilot school certificate under \u00a7141.5?", "choices": ["12 calendar months", "18 calendar months", "24 calendar months", "36 calendar months"], "a": 2, "exp": "\u00a7141.5 requires the listed conditions to be met within the 24 calendar months before the application date."}, {"cat": "Subpart A", "q": "What first-attempt pass rate must a school achieve to qualify for a full pilot school certificate under \u00a7141.5(d)?", "choices": ["70%", "75%", "80%", "90%"], "a": 2, "exp": "An 80% or higher first-attempt pass rate is required on knowledge tests, practical tests, and end-of-course tests."}, {"cat": "Subpart A", "q": "How many different graduates must a school have produced to qualify for a full certificate under \u00a7141.5(e)?", "choices": ["5", "10", "15", "20"], "a": 1, "exp": "At least 10 different people must have graduated from the school's approved training courses."}, {"cat": "Subpart A", "q": "A provisional pilot school certificate is issued to an applicant that meets Subparts A, B, and C but has not yet met which requirement?", "choices": ["The airport wind-condition standard", "The recent training-activity (pass-rate/graduate) requirement of \u00a7141.5(d)", "The 12-month refresher requirement", "The examining authority requirement"], "a": 1, "exp": "\u00a7141.7 \u2014 a provisional certificate covers schools meeting the structural requirements but lacking the track record required by \u00a7141.5(d)."}, {"cat": "Subpart A", "q": "How long does a pilot school certificate remain valid, absent surrender, suspension, or revocation?", "choices": ["12 calendar months", "18 calendar months", "24 calendar months", "Indefinitely, until an inspection finding"], "a": 2, "exp": "\u00a7141.17(a)(1): expires on the last day of the 24th calendar month from the month of issuance."}, {"cat": "Subpart A", "q": "After a change in school ownership, how long does the school have to apply for a certificate amendment to avoid automatic expiration?", "choices": ["10 days", "15 days", "30 days", "60 days"], "a": 2, "exp": "\u00a7141.17(b): application must be made within 30 days of the ownership change, with no change to facilities/personnel/courses."}, {"cat": "Subpart A", "q": "How many consecutive days can a school fail to maintain required facilities, aircraft, or personnel before the FAA may terminate the certificate under \u00a7141.17(a)(4)?", "choices": ["30 days", "45 days", "60 days", "90 days"], "a": 2, "exp": "More than 60 days of failing to maintain required facilities/aircraft/personnel is grounds for certificate expiration upon FAA notice."}, {"cat": "Subpart A", "q": "How many appendices (A-J) cover 'certification and rating courses' under \u00a7141.11(b)(1)?", "choices": ["6", "8", "10", "12"], "a": 2, "exp": "Appendices A through J = 10 certification/rating courses (recreational, private, commercial, instrument, ATP, CFI, CFII, ground instructor, additional cat/class, and type rating)."}, {"cat": "Subpart A", "q": "Within what window before a certificate expires may a school apply for renewal?", "choices": ["The 30 days preceding the expiration month", "The 60 days preceding the expiration month", "Anytime in the final 6 months", "Only after the certificate has expired"], "a": 0, "exp": "\u00a7141.27(a)(1): renewal application must be made within 30 days preceding the month the certificate expires."}, {"cat": "Subpart A", "q": "How long must a former provisional school wait before applying for another provisional certificate after its previous one expired?", "choices": ["30 days", "90 days", "180 days", "365 days"], "a": 2, "exp": "\u00a7141.27(b)(3): a 180-day gap is required."}, {"cat": "Subpart B", "q": "Under \u00a7141.35(b), how many hours as pilot in command must a chief instructor have for a private/recreational pilot course?", "choices": ["500 hours", "750 hours", "1,000 hours", "2,000 hours"], "a": 2, "exp": "\u00a7141.35(b)(1) requires at least 1,000 hours PIC for a private/recreational course chief instructor."}, {"cat": "Subpart B", "q": "For a chief instructor of a commercial pilot course (an 'all other courses' course under \u00a7141.35(d)), what is the PIC hour requirement?", "choices": ["1,000 hours", "1,500 hours", "2,000 hours", "2,500 hours"], "a": 2, "exp": "\u00a7141.35(d)(1): at least 2,000 hours PIC for courses other than private/recreational or instrument."}, {"cat": "Subpart B", "q": "How many hours of actual/simulated instrument time must a chief instructor for an instrument rating course have, under \u00a7141.35(c)?", "choices": ["50 hours", "75 hours", "100 hours", "150 hours"], "a": 2, "exp": "\u00a7141.35(c)(1): at least 100 hours of actual or simulated instrument flight time."}, {"cat": "Subpart B", "q": "What percentage of the standard hour minimums applies to a chief instructor for a glider, balloon, or airship course?", "choices": ["25%", "40%", "50%", "75%"], "a": 1, "exp": "\u00a7141.35(a)(6): only 40% of the (b) and (d) hour requirements apply."}, {"cat": "Subpart B", "q": "An assistant chief instructor for a private/recreational course must have at least how many PIC hours?", "choices": ["250 hours", "500 hours", "750 hours", "1,000 hours"], "a": 1, "exp": "\u00a7141.36(b)(1): at least 500 hours PIC \u2014 half the chief instructor requirement."}, {"cat": "Subpart B", "q": "How much ground-instructor experience does a person need to be an assistant chief instructor for a ground school course?", "choices": ["3 months", "6 months", "1 year", "2 years"], "a": 1, "exp": "\u00a7141.36(e): 6 months of experience as a ground school instructor at a certificated pilot school."}, {"cat": "Subpart B", "q": "Who must designate a check instructor in writing before that person can conduct stage checks or end-of-course tests?", "choices": ["The school's owner", "The chief instructor", "The responsible Flight Standards office", "The assistant chief instructor"], "a": 1, "exp": "\u00a7141.37(b)(1): the chief instructor makes the written designation, which then requires FSDO approval."}, {"cat": "Subpart B", "q": "A check instructor may NOT conduct a stage check or end-of-course test for a student in which situation?", "choices": ["A student enrolled less than 30 days", "A student they served as principal instructor for, or recommended for the check", "A student training in a different aircraft category", "A student who transferred from another school"], "a": 1, "exp": "\u00a7141.37(c): this independence rule prevents a check instructor from grading their own student."}, {"cat": "Subpart B", "q": "What minimum enrollment must a school have before it may designate a check instructor?", "choices": ["5 students", "10 students", "15 students", "25 students"], "a": 1, "exp": "\u00a7141.33(d)(2): the school must have an enrollment of at least 10 students."}, {"cat": "Subpart B", "q": "For how long is a former FAA inspector barred from acting as an agent/representative of a school they directly oversaw, under \u00a7141.34?", "choices": ["1 year", "2 years", "3 years", "5 years"], "a": 1, "exp": "\u00a7141.34(a): a 2-year cooling-off period applies."}, {"cat": "Subpart B", "q": "Under \u00a7141.38, what is the maximum wind condition used for the runway takeoff/landing performance standard?", "choices": ["3 mph", "5 mph", "8 mph", "10 mph"], "a": 1, "exp": "\u00a7141.38(b)(1): performance must be demonstrable in winds of not more than 5 mph."}, {"cat": "Subpart B", "q": "On takeoff, obstacles in the flight path must be cleared by at least how many feet, per \u00a7141.38(b)(4)(ii)?", "choices": ["35 feet", "50 feet", "75 feet", "100 feet"], "a": 1, "exp": "\u00a7141.38(b)(4)(ii) requires clearing all obstacles by at least 50 feet."}, {"cat": "Subpart B", "q": "'Continuous use' of a training facility or airport under \u00a7141.31(b) requires ownership or a lease valid for how long past the application date?", "choices": ["3 calendar months", "6 calendar months", "12 calendar months", "24 calendar months"], "a": 1, "exp": "\u00a7141.31(b): at least 6 calendar months after the date the certification/renewal application is made."}, {"cat": "Subpart B", "q": "Under \u00a7141.41, a full flight simulator used for training credit in an approved course must be qualified under which part?", "choices": ["Part 61", "Part 91", "Part 60", "Part 142"], "a": 2, "exp": "\u00a7141.41(a)(1): FFS/FTDs must be qualified under Part 60 (or a previously qualified device per \u00a760.17)."}, {"cat": "Subpart C", "q": "How far in advance of the start of training must an application for a new or amended training course be submitted, per \u00a7141.53(b)(2)?", "choices": ["10 days", "20 days", "30 days", "45 days"], "a": 2, "exp": "\u00a7141.53(b)(2): applications must be submitted at least 30 days before training under the course/amendment begins."}, {"cat": "Subpart C", "q": "How many copies of a proposed training course curriculum must accompany a certificate/rating application under \u00a7141.13(b)?", "choices": ["One", "Two", "Three", "Four"], "a": 1, "exp": "\u00a7141.13(b): two copies of each proposed curriculum are required."}, {"cat": "Subpart C", "q": "A course that doesn't meet minimum ground/flight time requirements can receive INITIAL approval for up to how many calendar months under \u00a7141.55(d)?", "choices": ["12 months", "18 months", "24 months", "36 months"], "a": 2, "exp": "\u00a7141.55(d): initial approval may run for up to 24 calendar months."}, {"cat": "Subpart C", "q": "To get FINAL approval for a below-minimum-hours course, what first-attempt pass rate must its \u226510 students have achieved, per \u00a7141.55(e)?", "choices": ["70%", "75%", "80%", "90%"], "a": 2, "exp": "\u00a7141.55(e)(2)(ii): at least 80% must have passed on the first attempt, tested by an FAA inspector or non-employee examiner."}, {"cat": "Subpart C", "q": "Can a below-minimum-hours course (approved under \u00a7141.55(d) or (e)) ever hold examining authority?", "choices": ["Yes, after 12 months", "Yes, after final approval", "No, never", "Only for private pilot courses"], "a": 2, "exp": "Both \u00a7141.55(d)(3) and (e)(4) expressly bar examining authority for below-minimum-time courses."}, {"cat": "Subpart C", "q": "Under \u00a7141.57, an applicant may seek approval for a 'special curriculum' course if it demonstrates what?", "choices": ["Lower cost than standard courses", "A pilot proficiency level equivalent to an appendix course or Part 61", "Faster completion than Part 61", "Reduced instructor qualification requirements"], "a": 1, "exp": "\u00a7141.57 allows special curricula that achieve equivalent proficiency to an appendix-based course or to Part 61."}, {"cat": "Subpart D", "q": "What first-attempt pass rate is required for a school to receive INITIAL examining authority under \u00a7141.63(a)(5)(ii)?", "choices": ["70%", "80%", "85%", "90%"], "a": 3, "exp": "Examining authority requires a 90% first-attempt pass rate \u2014 higher than the 80% baseline for basic certification."}, {"cat": "Subpart D", "q": "How many consecutive calendar months must a school have held a rating before applying for examining authority in that rating, per \u00a7141.63(a)(3)?", "choices": ["12 months", "18 months", "24 months", "36 months"], "a": 2, "exp": "\u00a7141.63(a)(3): at least 24 consecutive calendar months."}, {"cat": "Subpart D", "q": "What is the maximum transfer credit a receiving Part 141 school may grant toward its curriculum for a student's prior Part 141 training, per \u00a7141.67(b)(1)?", "choices": ["25%", "50%", "75%", "100%"], "a": 1, "exp": "\u00a7141.67(b)(1): the maximum credited training time may not exceed one-half (50%) of the receiving school's curriculum requirements."}, {"cat": "Subpart D", "q": "How long must a school with examining authority retain its temporary-airman-certificate records, per \u00a7141.67(e)(3)?", "choices": ["6 months", "1 year", "2 years", "5 years"], "a": 1, "exp": "\u00a7141.67(e)(3): records must be retained for 1 year and surrendered to the FAA if examining authority ends."}, {"cat": "Subpart D", "q": "A school with examining authority may recommend a graduate for a certificate/rating without which of the following?", "choices": ["Completing the approved training course", "Taking the FAA knowledge or practical test", "Passing stage checks", "Chief instructor certification"], "a": 1, "exp": "\u00a7141.65: examining authority lets a school certify graduates without them taking the FAA knowledge/practical test."}, {"cat": "Subpart E", "q": "How often must a chief instructor or assistant chief instructor complete an approved refresher syllabus or refresher course, per \u00a7141.79(c)?", "choices": ["Every 6 calendar months", "Every 12 calendar months", "Every 18 calendar months", "Every 24 calendar months"], "a": 1, "exp": "\u00a7141.79(c): at least once every 12 calendar months."}, {"cat": "Subpart E", "q": "How often must an instructor pass a recurrent proficiency check under \u00a7141.79(d)(2)?", "choices": ["Every 6 calendar months", "Every 12 calendar months", "Every 24 calendar months", "Only upon FAA request"], "a": 1, "exp": "\u00a7141.79(d)(2): every 12 calendar months after the month the person last passed the check."}, {"cat": "Subpart E", "q": "Which of the following is NOT one of the four chief-instructor responsibilities listed in \u00a7141.85(a)?", "choices": ["Certifying student training records and graduation certificates", "Ensuring instructors pass initial and recurrent proficiency checks", "Setting the school's tuition and fee schedule", "Maintaining training standards acceptable to the Administrator"], "a": 2, "exp": "\u00a7141.85(a) covers records certification, instructor proficiency checks, student stage checks/EOC tests, and training standards \u2014 tuition is not a regulatory chief-instructor duty."}, {"cat": "Subpart E", "q": "Under \u00a7141.85(b), when training is being conducted, the chief instructor (or an assistant chief instructor) must be:", "choices": ["Physically present at the school at all times", "Available at the school or reachable by phone/radio/electronic means", "On call only during flight operations, not ground training", "Present only for stage checks"], "a": 1, "exp": "\u00a7141.85(b) allows remote availability by phone, radio, or other electronic means \u2014 physical presence isn't mandatory."}, {"cat": "Subpart E", "q": "Per \u00a7141.85(c), the chief instructor may delegate authority to conduct stage checks and end-of-course tests to whom?", "choices": ["Any certificated flight instructor", "Only another chief instructor at a different school", "An assistant chief instructor or a check instructor", "No one \u2014 this authority cannot be delegated"], "a": 2, "exp": "\u00a7141.85(c) permits delegation to an assistant chief instructor or check instructor."}, {"cat": "Subpart E", "q": "After a chief-instructor change, for how many days may a school continue training without a chief instructor while awaiting a replacement, per \u00a7141.87(b)?", "choices": ["30 days", "45 days", "60 days", "90 days"], "a": 2, "exp": "\u00a7141.87(b): up to 60 days."}, {"cat": "Subpart E", "q": "What must a school do if it goes more than 60 days without a chief instructor, per \u00a7141.87(d)?", "choices": ["Pay a fine to the FAA", "Cease operations and surrender its certificate", "Automatically convert to a provisional certificate", "Notify students only, and continue operating"], "a": 1, "exp": "\u00a7141.87(d): the school must cease operations and surrender its certificate to the Administrator."}, {"cat": "Subpart E", "q": "During a chief-instructor vacancy, who may NOT administer stage checks/end-of-course tests under \u00a7141.87(c)?", "choices": ["The assistant chief instructor", "The check instructor", "An FAA inspector", "A brand-new, not-yet-designated flight instructor"], "a": 3, "exp": "\u00a7141.87(c) authorizes the assistant chief instructor, check instructor, an FAA inspector, or an examiner \u2014 not an undesignated instructor."}, {"cat": "Subpart E", "q": "Under \u00a7141.91(d), when must a school give the FSDO written notice of training at a satellite base?", "choices": ["Before any satellite training begins, regardless of duration", "If training runs more than 7 consecutive days", "If training runs more than 30 consecutive days", "Only if the satellite base is in a different state"], "a": 1, "exp": "\u00a7141.91(d): written notice is required if training at the satellite base exceeds 7 consecutive days."}, {"cat": "Subpart E", "q": "What credit cap applies when a student's prior flight training was NOT from a Part 141- or Part 142-approved course, per \u00a7141.77(c)(3)?", "choices": ["10%", "25%", "50%", "75%"], "a": 1, "exp": "\u00a7141.77(c)(3): credit is limited to not more than 25% of the flight training requirements \u2014 half the 50% cap that applies to prior Part 141/142 training."}, {"cat": "Subpart E", "q": "What must every training aircraft carry, per \u00a7141.75?", "choices": ["A first-aid kit and fire extinguisher only", "A pretakeoff/prelanding checklist and the operator's handbook", "A copy of the school's certificate", "A signed enrollment agreement"], "a": 1, "exp": "\u00a7141.75(a)-(b): a pretakeoff/prelanding checklist and the manufacturer's operator's handbook (or copies)."}, {"cat": "Subpart F", "q": "Does a student's personal pilot logbook satisfy the training-record requirement of \u00a7141.101?", "choices": ["Yes, if it's kept current", "Yes, but only for solo flights", "No \u2014 a separate school training record is required", "Only for ground training entries"], "a": 2, "exp": "\u00a7141.101(b): logbook records will not suffice for the required training record."}, {"cat": "Subpart F", "q": "Who must certify a student's training record when the student graduates, terminates, or transfers, per \u00a7141.101(c)?", "choices": ["The student themselves", "The assistant chief instructor only", "The chief instructor", "The school's registrar"], "a": 2, "exp": "\u00a7141.101(c): the chief instructor must certify the record."}, {"cat": "Subpart F", "q": "How long must a school retain a student's training record after graduation, termination, or transfer, per \u00a7141.101(d)?", "choices": ["6 months", "1 year", "2 years", "5 years"], "a": 1, "exp": "\u00a7141.101(d): at least 1 year."}, {"cat": "Appendices", "q": "What is the minimum flight-training hour requirement for a Part 141 Private Pilot course (Appendix B)?", "choices": ["20 hours", "30 hours", "35 hours", "40 hours"], "a": 2, "exp": "Appendix B requires 35 hours of flight training \u2014 5 hours less than the Part 61 minimum of 40."}, {"cat": "Appendices", "q": "What is the minimum ground-training hour requirement for a Part 141 Instrument Rating course (Appendix C)?", "choices": ["20 hours", "30 hours", "35 hours", "40 hours"], "a": 1, "exp": "Appendix C requires at least 30 hours of ground training for an initial instrument rating."}, {"cat": "Appendices", "q": "What is the minimum total flight-hour requirement for a Part 141 Commercial Pilot course (Appendix D)?", "choices": ["100 hours", "120 hours", "150 hours", "190 hours"], "a": 1, "exp": "Appendix D requires at least 120 hours total flight training for the commercial course."}, {"cat": "Appendices", "q": "Adding up the minimum-time Part 141 pipeline (Private + Instrument + Commercial), how many total flight hours result?", "choices": ["150 hours", "170 hours", "190 hours", "210 hours"], "a": 2, "exp": "35 (Private) + 35 (Instrument) + 120 (Commercial) = 190 hours."}, {"cat": "Appendices", "q": "Under Appendix E (ATP course), at least how many of the 25 required flight-training hours must be instrument flight training?", "choices": ["5 hours", "10 hours", "15 hours", "20 hours"], "a": 2, "exp": "Appendix E requires 25 hours of flight training, of which at least 15 hours must be instrument flight training."}, {"cat": "Appendices", "q": "Which appendix covers Special Preparation Courses such as refresher courses, agricultural operations, and the ATP certification training program (ATP-CTP)?", "choices": ["Appendix H", "Appendix J", "Appendix K", "Appendix L"], "a": 2, "exp": "Appendix K is the umbrella appendix for special preparation courses."}, {"cat": "Appendices", "q": "Which appendix covers the Combined Private Pilot Certification and Instrument Rating Course?", "choices": ["Appendix I", "Appendix K", "Appendix L", "Appendix M"], "a": 3, "exp": "Appendix M covers the combined Private + Instrument course."}, {"cat": "Appendices", "q": "How many hours of initial ground training does Appendix H (Ground Instructor course) require?", "choices": ["10 hours", "15 hours", "20 hours", "25 hours"], "a": 2, "exp": "Appendix H requires 20 hours for initial issuance of a ground instructor certificate (10 hours for an additional rating)."}, {"cat": "Big Picture", "q": "Which Subpart of Part 141 contains \u00a7141.85 (Chief Instructor Responsibilities)?", "choices": ["Subpart B \u2014 Personnel, Aircraft, and Facilities", "Subpart C \u2014 Training Course Outline and Curriculum", "Subpart D \u2014 Examining Authority", "Subpart E \u2014 Operating Rules"], "a": 3, "exp": "\u00a7141.85 sits in Subpart E, the Operating Rules subpart (\u00a7\u00a7141.71\u2013141.95)."}, {"cat": "Big Picture", "q": "Which subpart establishes the qualification standards for chief, assistant chief, and check instructors?", "choices": ["Subpart A \u2014 General", "Subpart B \u2014 Personnel, Aircraft, and Facilities Requirements", "Subpart D \u2014 Examining Authority", "Subpart F \u2014 Records"], "a": 1, "exp": "\u00a7\u00a7141.35\u2013141.37 are in Subpart B."}, {"cat": "Big Picture", "q": "Every chief-instructor, assistant chief-instructor, and check-instructor knowledge test must cover which four topic areas?", "choices": ["Weather theory, navigation, weight & balance, and human factors", "Teaching methods, the AIM, Parts 61/91/141, and the course's objectives/completion standards", "Airport operations, radio phraseology, ATC procedures, and airspace", "Aircraft systems, powerplants, avionics, and maintenance requirements"], "a": 1, "exp": "\u00a7\u00a7141.35(a)(3), 141.36(a)(3), and 141.37(a)(1) all specify this same four-part knowledge test."}, {"cat": "Big Picture", "q": "Under \u00a7141.11(b), which appendix range covers 'certification and rating courses' (private, commercial, instrument, ATP, CFI, etc.)?", "choices": ["Appendices A-J", "Appendices A-K", "Appendices B-L", "Appendices A-M"], "a": 0, "exp": "\u00a7141.11(b)(1): certification and rating courses are Appendices A through J."}], "checkridePrep": {"overview": "There is no single FAA 'chief pilot checkride' form \u2014 the process most flight-training people call the '141 chief pilot' or 'chief instructor checkride' is the practical test described in FAA Order 8900.1, Volume 5, Chapter 12, Section 1: Conduct a Chief/Assistant Chief Instructor Practical Test for a 14 CFR Part 141 Pilot School. A Flight Standards office inspector (your POI) administers a knowledge test and a proficiency/oral evaluation before designating you as chief instructor (\u00a7141.35), assistant chief instructor (\u00a7141.36), or check instructor (\u00a7141.37) for a specific approved course.", "knowledgeAreas": ["Teaching methods and levels of learning (from the FAA's fundamentals-of-instructing material)", "Applicable provisions of the Aeronautical Information Manual (AIM)", "Applicable provisions of 14 CFR Parts 61, 91, and 141", "The objectives and approved completion standards of the specific course you're seeking designation for", "Your school's Training Course Outline (TCO): prerequisites, enrollment procedures, syllabus, stage requirements, and graduation procedures", "Instructor and student recordkeeping requirements (\u00a7141.101, \u00a7141.85(a)(1))", "Weight and balance for the aircraft used in training", "Use and understanding of the school's approved training aids and equipment"], "practicalAreas": ["Proficiency test on instructional skill and the flight procedures/maneuvers of the course (chief and assistant chief instructor)", "Demonstrated understanding of stage checks, end-of-course tests, and instructor/student proficiency checks", "Discussion of chief-instructor responsibilities under \u00a7141.85 \u2014 records certification, instructor proficiency checks, student stage checks, and training-standard oversight", "Discussion of what happens administratively during a change of chief instructor (\u00a7141.87)"], "tips": ["Know your OWN school's TCO cold \u2014 the FAA inspector will ask about your specific course's prerequisites, syllabus, and completion standards, not just the regulation text.", "Be ready to explain the difference between a chief instructor, an assistant chief instructor, and a check instructor \u2014 who designates whom, and what each may/may not do.", "Memorize the experience-hour tables in \u00a7141.35/\u00a7141.36 cold; these are commonly quizzed verbatim.", "Understand the 12-calendar-month recurrency cycle (\u00a7141.79, \u00a7141.85) \u2014 it's the most frequently tested number in the entire part.", "Review Part 61 (airman certification) and Part 91 (general operating rules) in parallel \u2014 the knowledge test explicitly covers Parts 61, 91, AND 141 together.", "Bring your logbook, certificates, and school records documentation \u2014 the inspector will verify you actually meet the \u00a7141.35/36/37 eligibility requirements before testing begins.", "The check is open-book in practice for regulation lookups, but examiners expect fluency, not page-flipping, on the core numbers."]}}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('app-data').textContent);
+const SUBPARTS = DATA.subparts;
+const APPENDICES = DATA.appendices;
+const FLASHCARDS = DATA.flashcards;
+const QUIZ_BANK = DATA.quiz;
+const PREP = DATA.checkridePrep;
+
+const LS_KEY = 'p141_progress_v1';
+function loadProgress(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {done:{}, fcKnown:{}, quizHistory:[]}; }
+  catch(e){ return {done:{}, fcKnown:{}, quizHistory:[]}; }
+}
+function saveProgress(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(PROGRESS)); }catch(e){} }
+let PROGRESS = loadProgress();
+
+/* ---------------- Navigation ---------------- */
+function showView(id){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  const el = document.getElementById('view-'+id);
+  if(el) el.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.querySelectorAll('.nav-item[data-view="'+id+'"]').forEach(n=>n.classList.add('active'));
+  document.getElementById('searchResults').style.display='none';
+  if(window.innerWidth<=880) document.getElementById('sidebar').classList.remove('open');
+  window.scrollTo(0,0);
+  if(id==='home') renderHome();
+}
+function jumpToSection(subpartId, num){
+  showView('sub-'+subpartId);
+  setTimeout(()=>{
+    const card = document.getElementById('reg-'+num);
+    if(card){ card.scrollIntoView({behavior:'smooth', block:'start'}); card.style.outline='2px solid #d4a02a'; setTimeout(()=>card.style.outline='',1600); }
+  },60);
+}
+
+/* ---------------- Build sidebar + subpart views ---------------- */
+function buildSubpartNav(){
+  const host = document.getElementById('subpartNavHost');
+  host.innerHTML = SUBPARTS.map(sp=>{
+    return `<div class="nav-item" data-view="sub-${sp.id}" onclick="showView('sub-${sp.id}')">
+      <span class="tag">${sp.id}</span> Subpart ${sp.id}
+      <span class="nav-progress" id="navprog-${sp.id}"></span>
+    </div>`;
+  }).join('');
+}
+
+function buildSubpartViews(){
+  const host = document.getElementById('subpartViewsHost');
+  host.innerHTML = SUBPARTS.map(sp=>{
+    const cards = sp.sections.map(sec=>{
+      const secId = sec.num;
+      const points = sec.points && sec.points.length ? `<ul class="points">${sec.points.map(p=>`<li>${p}</li>`).join('')}</ul>` : '';
+      return `<div class="reg-card" id="reg-${secId}" data-done-key="${secId}">
+        <div class="reg-head">
+          <div>
+            <div class="reg-num">§${sec.num}</div>
+            <h4>${sec.title}</h4>
+          </div>
+          <button class="mark-btn" onclick="toggleDone('${secId}', this)">Mark studied</button>
+        </div>
+        <p class="summary">${sec.summary}</p>
+        ${points}
+      </div>`;
+    }).join('');
+    return `<section class="view" id="view-sub-${sp.id}">
+      <div class="pagehead">
+        <div class="eyebrow">Subpart ${sp.id} · §§${sp.range}</div>
+        <h2>${sp.title}</h2>
+        <p class="desc">${sp.blurb}</p>
+      </div>
+      ${cards}
+    </section>`;
+  }).join('');
+}
+
+function toggleDone(secId, btn){
+  PROGRESS.done[secId] = !PROGRESS.done[secId];
+  saveProgress();
+  applyDoneStates();
+  renderHome();
+}
+function applyDoneStates(){
+  document.querySelectorAll('.reg-card').forEach(card=>{
+    const key = card.getAttribute('data-done-key');
+    const isDone = !!PROGRESS.done[key];
+    card.classList.toggle('done', isDone);
+    const btn = card.querySelector('.mark-btn');
+    if(btn){ btn.classList.toggle('done', isDone); btn.textContent = isDone ? '✓ Studied' : 'Mark studied'; }
+  });
+  SUBPARTS.forEach(sp=>{
+    const total = sp.sections.length;
+    const doneCount = sp.sections.filter(s=>PROGRESS.done[s.num]).length;
+    const navEl = document.getElementById('navprog-'+sp.id);
+    if(navEl) navEl.textContent = doneCount+'/'+total;
+  });
+}
+
+/* ---------------- Home dashboard ---------------- */
+function renderHome(){
+  const totalSections = SUBPARTS.reduce((a,sp)=>a+sp.sections.length,0);
+  const doneSections = Object.values(PROGRESS.done).filter(Boolean).length;
+  const bestQuiz = PROGRESS.quizHistory.length ? Math.max(...PROGRESS.quizHistory.map(h=>h.pct)) : null;
+  const fcKnownCount = Object.values(PROGRESS.fcKnown).filter(v=>v===true).length;
+
+  document.getElementById('statRow').innerHTML = `
+    <div class="stat-card"><div class="num">${doneSections}/${totalSections}</div><div class="label">Regulation sections studied</div></div>
+    <div class="stat-card"><div class="num">${fcKnownCount}/${FLASHCARDS.length}</div><div class="label">Flashcards mastered</div></div>
+    <div class="stat-card"><div class="num">${bestQuiz===null?'—':bestQuiz+'%'}</div><div class="label">Best quiz score</div></div>
+    <div class="stat-card"><div class="num">${PROGRESS.quizHistory.length}</div><div class="label">Quiz attempts</div></div>
+  `;
+
+  document.getElementById('homeGrid').innerHTML = SUBPARTS.map(sp=>{
+    const doneCount = sp.sections.filter(s=>PROGRESS.done[s.num]).length;
+    return `<div class="home-card" onclick="showView('sub-${sp.id}')">
+      <div class="tag">${sp.id}</div>
+      <h3>Subpart ${sp.id} — ${sp.title}</h3>
+      <p>${sp.blurb}</p>
+      <div class="range">§§${sp.range} · ${doneCount}/${sp.sections.length} studied</div>
+    </div>`;
+  }).join('') + `<div class="home-card" onclick="showView('appendices')">
+      <div class="tag">Ap</div>
+      <h3>Appendices A–M</h3>
+      <p>Minimum curriculum hours for every certification, rating, and special-preparation course.</p>
+      <div class="range">${APPENDICES.length} appendices</div>
+    </div>`;
+}
+
+/* ---------------- Search ---------------- */
+function doSearch(qraw){
+  const box = document.getElementById('searchResults');
+  const q = (qraw||'').trim().toLowerCase();
+  if(q.length<2){ box.style.display='none'; box.innerHTML=''; return; }
+  let results = [];
+  SUBPARTS.forEach(sp=>{
+    sp.sections.forEach(sec=>{
+      const hay = (sec.num+' '+sec.title+' '+sec.summary+' '+(sec.points||[]).join(' ')).toLowerCase();
+      if(hay.includes(q)){
+        results.push({subpartId:sp.id, num:sec.num, title:sec.title, summary:sec.summary});
+      }
+    });
+  });
+  results = results.slice(0,12);
+  if(!results.length){ box.innerHTML = '<div class="sr-empty">No matches.</div>'; }
+  else{
+    box.innerHTML = results.map(r=>`<div class="sr-item" onclick="jumpToSection('${r.subpartId}','${r.num}')"><b>§${r.num}</b> — ${r.title}</div>`).join('');
+  }
+  box.style.display='block';
+}
+document.addEventListener('click', e=>{
+  if(!e.target.closest('.search-wrap')) document.getElementById('searchResults').style.display='none';
+});
+
+/* ---------------- Appendices table ---------------- */
+function buildAppendixTable(){
+  const rows = APPENDICES.map(a=>`<tr>
+    <td class="appendix-letter">${a.letter}</td>
+    <td>${a.title}</td>
+    <td>${a.ground}</td>
+    <td>${a.flight}</td>
+    <td>${a.notes}</td>
+  </tr>`).join('');
+  document.getElementById('appendixTable').innerHTML = `
+    <thead><tr><th>Appx</th><th>Course</th><th>Min. Ground</th><th>Min. Flight</th><th>Notes</th></tr></thead>
+    <tbody>${rows}</tbody>`;
+}
+
+/* ---------------- Checkride prep ---------------- */
+function buildPrep(){
+  document.getElementById('prepOverview').textContent = PREP.overview;
+  document.getElementById('prepKnowledge').innerHTML = PREP.knowledgeAreas.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('prepPractical').innerHTML = PREP.practicalAreas.map(t=>`<li>${t}</li>`).join('');
+  document.getElementById('prepTips').innerHTML = PREP.tips.map(t=>`<li>${t}</li>`).join('');
+}
+
+/* ---------------- Flashcards ---------------- */
+let fcDeck = [];
+let fcIndex = 0;
+function fcCategories(){
+  const cats = Array.from(new Set(FLASHCARDS.map(c=>c.cat)));
+  return cats;
+}
+function buildFcControls(){
+  const sel = document.getElementById('fcCategory');
+  sel.innerHTML = '<option value="__all__">All categories</option>' + fcCategories().map(c=>`<option value="${c}">${c}</option>`).join('');
+  fcSetup();
+}
+function fcSetup(){
+  const cat = document.getElementById('fcCategory').value;
+  fcDeck = FLASHCARDS.map((c,i)=>({...c, idx:i})).filter(c=> cat==='__all__' || c.cat===cat);
+  fcIndex = 0;
+  fcRender();
+}
+function fcShuffle(){
+  for(let i=fcDeck.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [fcDeck[i],fcDeck[j]]=[fcDeck[j],fcDeck[i]]; }
+  fcIndex=0; fcRender();
+}
+function fcReset(){
+  PROGRESS.fcKnown = {}; saveProgress(); fcRender();
+}
+function fcRender(){
+  document.getElementById('flashcard').classList.remove('flipped');
+  const total = fcDeck.length;
+  const known = fcDeck.filter(c=>PROGRESS.fcKnown[c.idx]===true).length;
+  document.getElementById('fcCount').textContent = total ? `Card ${Math.min(fcIndex+1,total)} of ${total} · ${known} known` : 'No cards in this category';
+  document.getElementById('fcFill').style.width = total ? (known/total*100)+'%' : '0%';
+  if(!total){
+    document.getElementById('fcFrontText').textContent='—';
+    document.getElementById('fcBackText').textContent='—';
+    document.getElementById('fcFrontCat').textContent='';
+    return;
+  }
+  if(fcIndex>=total) fcIndex=0;
+  const card = fcDeck[fcIndex];
+  document.getElementById('fcFrontCat').textContent = card.cat;
+  document.getElementById('fcFrontText').textContent = card.front;
+  document.getElementById('fcBackText').textContent = card.back;
+}
+function fcFlip(){ document.getElementById('flashcard').classList.toggle('flipped'); }
+function fcSkip(){ fcIndex = (fcIndex+1) % fcDeck.length; fcRender(); }
+function fcMark(known){
+  if(!fcDeck.length) return;
+  const card = fcDeck[fcIndex];
+  PROGRESS.fcKnown[card.idx] = known;
+  saveProgress();
+  fcIndex = (fcIndex+1) % fcDeck.length;
+  fcRender();
+}
+
+/* ---------------- Quiz ---------------- */
+let quizQueue = [];
+let quizPos = 0;
+let quizScore = 0;
+let quizAnswered = false;
+let quizAnswersLog = [];
+
+function buildQuizControls(){
+  const cats = Array.from(new Set(QUIZ_BANK.map(q=>q.cat)));
+  const sel = document.getElementById('quizCategory');
+  sel.innerHTML = '<option value="__all__">All categories</option>' + cats.map(c=>`<option value="${c}">${c}</option>`).join('');
+}
+function quizStart(){
+  const cat = document.getElementById('quizCategory').value;
+  const count = parseInt(document.getElementById('quizCount').value,10);
+  let pool = QUIZ_BANK.filter(q=> cat==='__all__' || q.cat===cat);
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  quizQueue = pool.slice(0, Math.min(count, pool.length));
+  quizPos = 0; quizScore = 0; quizAnswersLog = [];
+  document.getElementById('quizSetup').style.display='none';
+  document.getElementById('quizResults').style.display='none';
+  document.getElementById('quizPlay').style.display='block';
+  quizRenderQuestion();
+}
+function quizRenderQuestion(){
+  quizAnswered = false;
+  const q = quizQueue[quizPos];
+  document.getElementById('quizPos').textContent = `Question ${quizPos+1} of ${quizQueue.length}`;
+  document.getElementById('quizScoreLive').textContent = `Score: ${quizScore}/${quizPos}`;
+  document.getElementById('quizCat').textContent = q.cat;
+  document.getElementById('quizQ').textContent = q.q;
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizChoices').innerHTML = q.choices.map((c,i)=>
+    `<div class="quiz-choice" data-i="${i}" onclick="quizAnswer(${i})"><span class="letter">${letters[i]}</span><span>${c}</span></div>`
+  ).join('');
+  document.getElementById('quizExplain').style.display='none';
+  document.getElementById('quizExplain').textContent='';
+  document.getElementById('quizNextBtn').disabled = true;
+  document.getElementById('quizNextBtn').textContent = (quizPos===quizQueue.length-1) ? 'See Results →' : 'Next →';
+}
+function quizAnswer(i){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQueue[quizPos];
+  const correct = q.a;
+  const choiceEls = document.querySelectorAll('.quiz-choice');
+  choiceEls.forEach(el=>el.classList.add('locked'));
+  choiceEls[correct].classList.add('correct');
+  if(i!==correct) choiceEls[i].classList.add('incorrect');
+  else quizScore++;
+  document.getElementById('quizScoreLive').textContent = `Score: ${quizScore}/${quizPos+1}`;
+  const ex = document.getElementById('quizExplain');
+  ex.style.display='block';
+  ex.textContent = (i===correct ? '✓ Correct. ' : '✕ Not quite. ') + q.exp;
+  document.getElementById('quizNextBtn').disabled = false;
+  quizAnswersLog.push({q:q.q, correct: i===correct, correctText: q.choices[correct], yourText: q.choices[i]});
+}
+function quizNext(){
+  if(quizPos < quizQueue.length-1){ quizPos++; quizRenderQuestion(); }
+  else quizFinish();
+}
+function quizFinish(){
+  document.getElementById('quizPlay').style.display='none';
+  document.getElementById('quizResults').style.display='block';
+  const pct = Math.round((quizScore/quizQueue.length)*100);
+  document.getElementById('quizFinalScore').textContent = quizScore;
+  document.getElementById('quizFinalTotal').textContent = ' / '+quizQueue.length;
+  document.getElementById('quizFinalPct').textContent = pct+'% correct — ' + (pct>=90?'checkride ready.':pct>=75?'solid, keep drilling the misses.':'more repetitions needed on the categories below.');
+  document.getElementById('quizReview').innerHTML = quizAnswersLog.map(r=>`
+    <div class="quiz-review-item ${r.correct?'right':'wrong'}">
+      <div class="q-title">${r.q}</div>
+      <div class="q-ans">${r.correct? 'Your answer: '+r.correctText : 'Correct answer: '+r.correctText+' · You chose: '+r.yourText}</div>
+    </div>`).join('');
+  PROGRESS.quizHistory.push({date:new Date().toISOString(), score:quizScore, total:quizQueue.length, pct:pct});
+  saveProgress();
+}
+function quizRestart(){
+  document.getElementById('quizResults').style.display='none';
+  document.getElementById('quizSetup').style.display='block';
+}
+
+/* ---------------- Init ---------------- */
+function init(){
+  buildSubpartNav();
+  buildSubpartViews();
+  buildAppendixTable();
+  buildPrep();
+  buildFcControls();
+  buildQuizControls();
+  applyDoneStates();
+  renderHome();
+  showView('home');
+}
+init();
+</script>
+</body>
+</html>

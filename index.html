@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Hub</title>
+<link rel="stylesheet" href="./assets/style.css">
+</head>
+<body>
+  <div class="hub-scope" id="hubScope">
+    <div class="hub-inner">
+      <div class="hub-header">
+        <div class="hub-icon">🧰</div>
+        <h1 class="hub-title">App Hub</h1>
+        <p class="hub-subtitle">Loading…</p>
+      </div>
+
+      <div class="hub-controls">
+        <input class="hub-search" id="searchInput" type="text" placeholder="Search apps…">
+        <div class="hub-chips" id="chips"></div>
+      </div>
+
+      <div class="app-grid" id="grid">
+        <div class="hub-empty">Loading apps…</div>
+      </div>
+
+      <div class="hub-footer">
+        <a href="./admin.html">+ Add or manage apps</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/hub.js"></script>
+  <script>
+    (async function () {
+      const scopeEl = document.getElementById('hubScope');
+      const gridEl = document.getElementById('grid');
+      const chipsEl = document.getElementById('chips');
+      const searchEl = document.getElementById('searchInput');
+
+      const [apps, theme] = await Promise.all([
+        Hub.fetchJson('./manifest.json', []),
+        Hub.fetchJson('./theme.json', Hub.DEFAULT_THEME)
+      ]);
+
+      Hub.applyTheme(theme, scopeEl);
+      document.title = (theme && theme.siteTitle) || 'App Hub';
+
+      let state = { search: '', category: 'All' };
+
+      function draw() {
+        Hub.renderApps(apps, gridEl, state);
+        Hub.renderChips(apps, chipsEl, state.category, function (cat) {
+          state.category = cat;
+          draw();
+        });
+      }
+
+      searchEl.addEventListener('input', function () {
+        state.search = searchEl.value;
+        draw();
+      });
+
+      draw();
+    })();
+  </script>
+</body>
+</html>

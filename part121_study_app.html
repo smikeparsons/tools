@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Part 121 Study Hub — A220-300 Ground Instructor Prep</title>
+<style>
+:root{
+  --navy:#0b1e3d; --navy2:#122a52; --blue:#2563eb; --blue-light:#dbeafe;
+  --amber:#f59e0b; --amber-dark:#b45309; --green:#059669; --red:#dc2626;
+  --bg:#f4f6fb; --card:#ffffff; --ink:#1a2333; --muted:#5b6b85; --border:#e2e8f5;
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);}
+a{color:inherit;}
+
+/* ---------- Layout shell ---------- */
+.app{display:flex;min-height:100vh;}
+.sidebar{
+  width:260px;flex-shrink:0;background:linear-gradient(180deg,var(--navy),var(--navy2));
+  color:#dfe8ff;padding:20px 14px;position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:10px;padding:6px 8px 18px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:14px;}
+.brand .plane{font-size:26px;}
+.brand h1{font-size:15px;line-height:1.25;margin:0;font-weight:700;color:#fff;}
+.brand p{margin:2px 0 0;font-size:11px;color:#9fb3de;}
+
+.navgroup-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#7f97c9;margin:16px 8px 6px;font-weight:700;}
+.navbtn{
+  display:flex;align-items:center;gap:9px;width:100%;text-align:left;background:transparent;border:none;
+  color:#dfe8ff;padding:9px 10px;border-radius:10px;font-size:13.5px;cursor:pointer;margin-bottom:2px;
+}
+.navbtn:hover{background:rgba(255,255,255,.08);}
+.navbtn.active{background:var(--blue);color:#fff;font-weight:600;}
+.navbtn .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+.catlist{margin-top:6px;}
+.catbtn{display:flex;align-items:center;gap:8px;width:100%;background:transparent;border:none;color:#c6d5f5;padding:7px 10px;border-radius:9px;font-size:12.5px;cursor:pointer;text-align:left;}
+.catbtn:hover{background:rgba(255,255,255,.07);}
+.catbtn.active{background:rgba(255,255,255,.14);color:#fff;font-weight:600;}
+.catbtn .sw{width:9px;height:9px;border-radius:3px;flex-shrink:0;}
+
+.progress-mini{margin-top:18px;padding:12px;background:rgba(255,255,255,.06);border-radius:10px;}
+.progress-mini h4{margin:0 0 6px;font-size:11px;color:#9fb3de;text-transform:uppercase;letter-spacing:.05em;}
+.progress-mini .bar{height:7px;border-radius:5px;background:rgba(255,255,255,.15);overflow:hidden;margin-bottom:4px;}
+.progress-mini .bar > div{height:100%;background:var(--amber);}
+.progress-mini .pct{font-size:11px;color:#c6d5f5;}
+
+.main{flex:1;padding:26px 34px 60px;max-width:1100px;}
+.topbar{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;}
+.topbar h2{margin:0;font-size:22px;}
+.topbar .sub{color:var(--muted);font-size:13px;}
+.searchbox{position:relative;}
+.searchbox input{padding:9px 12px 9px 32px;border-radius:10px;border:1px solid var(--border);width:260px;font-size:13px;background:#fff;}
+.searchbox::before{content:"🔍";position:absolute;left:10px;top:9px;font-size:12px;opacity:.6;}
+
+.view{display:none;}
+.view.active{display:block;}
+
+/* ---------- Reg cards ---------- */
+.reg-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:14px;box-shadow:0 1px 2px rgba(15,23,42,.04);}
+.reg-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;}
+.reg-cite{display:inline-block;font-weight:700;font-size:12.5px;padding:3px 9px;border-radius:7px;color:#fff;margin-bottom:6px;}
+.reg-title{font-size:16px;font-weight:700;margin:2px 0 8px;}
+.reg-summary{font-size:13.7px;line-height:1.55;color:#2b374d;margin-bottom:10px;}
+.reg-points{margin:0 0 12px;padding-left:18px;font-size:13.2px;color:#3a4763;line-height:1.6;}
+.reg-points li{margin-bottom:3px;}
+.reg-rw{background:#fff8e8;border-left:4px solid var(--amber);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.55;color:#4a3a12;}
+.reg-rw b{color:var(--amber-dark);}
+.mark-btn{border:1px solid var(--border);background:#fff;border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer;color:var(--muted);white-space:nowrap;}
+.mark-btn.done{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ---------- Flashcards ---------- */
+.fc-controls{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap;}
+.fc-controls select, .fc-controls button{padding:8px 12px;border-radius:9px;border:1px solid var(--border);background:#fff;font-size:13px;cursor:pointer;}
+.fc-controls .primary{background:var(--blue);color:#fff;border-color:var(--blue);font-weight:600;}
+.fc-stage{display:flex;flex-direction:column;align-items:center;gap:16px;}
+.flashcard{width:100%;max-width:560px;height:280px;perspective:1400px;cursor:pointer;}
+.flashcard-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d;}
+.flashcard.flipped .flashcard-inner{transform:rotateY(180deg);}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;align-items:center;justify-content:center;text-align:center;padding:26px;box-shadow:0 8px 24px rgba(15,23,42,.12);}
+.fc-front{background:linear-gradient(145deg,var(--navy),var(--navy2));color:#fff;font-size:17px;font-weight:600;line-height:1.4;}
+.fc-back{background:#fff;border:2px solid var(--blue);transform:rotateY(180deg);font-size:14.5px;line-height:1.55;color:#1a2333;overflow-y:auto;}
+.fc-tag{position:absolute;top:12px;left:14px;font-size:10.5px;padding:3px 8px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;}
+.fc-back .fc-tag{background:var(--blue-light);color:var(--blue);}
+.fc-nav{display:flex;gap:12px;align-items:center;}
+.fc-nav button{padding:9px 16px;border-radius:9px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;}
+.fc-count{font-size:12.5px;color:var(--muted);}
+.fc-hint{font-size:12px;color:var(--muted);}
+
+/* ---------- Quiz ---------- */
+.quiz-setup{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;max-width:560px;}
+.quiz-setup label{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin:12px 0 6px;}
+.quiz-setup select{width:100%;padding:9px;border-radius:9px;border:1px solid var(--border);font-size:13.5px;}
+.q-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;max-width:640px;}
+.q-tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:20px;background:var(--blue-light);color:var(--blue);font-weight:700;margin-bottom:10px;}
+.q-text{font-size:16px;font-weight:600;margin-bottom:16px;line-height:1.45;}
+.q-choice{display:block;width:100%;text-align:left;padding:11px 14px;border-radius:10px;border:1px solid var(--border);background:#fff;margin-bottom:9px;cursor:pointer;font-size:14px;}
+.q-choice:hover{border-color:var(--blue);}
+.q-choice.correct{background:#e6f7ee;border-color:var(--green);font-weight:600;}
+.q-choice.incorrect{background:#fdeaea;border-color:var(--red);}
+.q-explain{margin-top:12px;padding:12px 14px;background:#f1f5ff;border-radius:9px;font-size:13.2px;line-height:1.5;display:none;}
+.q-explain.show{display:block;}
+.q-footer{display:flex;justify-content:space-between;align-items:center;margin-top:16px;}
+.q-progress{font-size:12.5px;color:var(--muted);}
+.q-next{padding:9px 18px;border-radius:9px;border:none;background:var(--navy);color:#fff;font-weight:600;cursor:pointer;}
+.q-next:disabled{opacity:.4;cursor:not-allowed;}
+.score-card{text-align:center;padding:34px 20px;}
+.score-card .big{font-size:48px;font-weight:800;color:var(--blue);}
+.score-card .msg{font-size:14.5px;color:var(--muted);margin:8px 0 20px;}
+
+/* ---------- FDP calculator ---------- */
+.calc-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:22px;max-width:640px;margin-bottom:20px;}
+.calc-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;}
+.calc-field{flex:1;min-width:160px;}
+.calc-field label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:5px;}
+.calc-field select,.calc-field input{width:100%;padding:9px;border-radius:9px;border:1px solid var(--border);font-size:13.5px;}
+.calc-result{margin-top:14px;padding:16px;border-radius:12px;background:linear-gradient(145deg,#eef4ff,#f7faff);border:1px solid #cfe0ff;text-align:center;}
+.calc-result .num{font-size:34px;font-weight:800;color:var(--navy);}
+.calc-result .lbl{font-size:12.5px;color:var(--muted);margin-top:2px;}
+table.fdp-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:16px;}
+table.fdp-table th,table.fdp-table td{border:1px solid var(--border);padding:6px 5px;text-align:center;}
+table.fdp-table th{background:var(--navy);color:#fff;font-weight:600;font-size:11px;}
+table.fdp-table td.hl{background:var(--amber);font-weight:700;color:#3a2400;}
+table.fdp-table td.rowhl{background:#eef4ff;font-weight:600;}
+
+/* ---------- Dashboard ---------- */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:22px;}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;text-align:center;}
+.stat-card .n{font-size:30px;font-weight:800;color:var(--blue);}
+.stat-card .l{font-size:12px;color:var(--muted);margin-top:2px;}
+.cat-progress-row{display:flex;align-items:center;gap:12px;margin-bottom:10px;background:#fff;border:1px solid var(--border);border-radius:10px;padding:10px 14px;}
+.cat-progress-row .sw{width:10px;height:10px;border-radius:3px;flex-shrink:0;}
+.cat-progress-row .name{width:220px;font-size:13px;font-weight:600;flex-shrink:0;}
+.cat-progress-row .bar{flex:1;height:8px;border-radius:5px;background:#eef1f8;overflow:hidden;}
+.cat-progress-row .bar>div{height:100%;}
+.cat-progress-row .pct{width:44px;text-align:right;font-size:12px;color:var(--muted);}
+
+.intro-card{background:linear-gradient(135deg,var(--navy),#1a3566);color:#fff;border-radius:16px;padding:26px 28px;margin-bottom:22px;}
+.intro-card h3{margin:0 0 8px;font-size:19px;}
+.intro-card p{margin:0;font-size:13.5px;line-height:1.6;color:#cfe0ff;}
+.pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;}
+.pill{background:rgba(255,255,255,.14);padding:5px 12px;border-radius:20px;font-size:12px;}
+
+.disclaimer{font-size:11.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:14px;margin-top:30px;line-height:1.6;}
+
+@media(max-width:820px){
+  .app{flex-direction:column;}
+  .sidebar{width:100%;height:auto;position:relative;}
+  .main{padding:20px;}
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <div class="sidebar">
+    <div class="brand">
+      <div class="plane">✈️</div>
+      <div>
+        <h1>Part 121 Study Hub</h1>
+        <p>A220-300 · Breeze Airways · Ground Instructor Prep</p>
+      </div>
+    </div>
+
+    <div class="navgroup-label">Study</div>
+    <button class="navbtn active" data-view="dashboard" onclick="showView('dashboard',this)"><span>🏠</span> Dashboard</button>
+    <button class="navbtn" data-view="library" onclick="showView('library',this)"><span>📚</span> Regulation Library</button>
+    <button class="navbtn" data-view="calculator" onclick="showView('calculator',this)"><span>⏱️</span> FDP Calculator</button>
+
+    <div class="navgroup-label">Practice</div>
+    <button class="navbtn" data-view="flashcards" onclick="showView('flashcards',this)"><span>🃏</span> Flashcards</button>
+    <button class="navbtn" data-view="quiz" onclick="showView('quiz',this)"><span>📝</span> Quiz Mode</button>
+
+    <div class="navgroup-label">Browse by Subpart</div>
+    <div class="catlist" id="sidebarCats"></div>
+
+    <div class="progress-mini">
+      <h4>Regs Reviewed</h4>
+      <div class="bar"><div id="miniBar" style="width:0%"></div></div>
+      <div class="pct" id="miniPct">0 / 0 marked reviewed</div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+
+    <!-- DASHBOARD -->
+    <div class="view active" id="view-dashboard">
+      <div class="topbar"><h2>Welcome aboard, Sean 👋</h2></div>
+      <div class="intro-card">
+        <h3>Your Part 121 study plan</h3>
+        <p>This app covers the 14 CFR Part 121 &amp; Part 117 material most relevant to teaching new-hire and transition pilots on the Airbus A220-300 at a domestic scheduled carrier like Breeze. Every regulation includes a plain-English explanation and a real-world example — many drawn from NTSB investigations — so you can connect the rule to the "why" when you're in front of a class. Work through the Regulation Library by subpart, drill definitions with Flashcards, test yourself with Quiz Mode, and use the interactive FDP Calculator to internalize Part 117 duty limits.</p>
+        <div class="pill-row">
+          <div class="pill">9 subpart categories</div>
+          <div class="pill" id="pill-regcount">— regulations</div>
+          <div class="pill" id="pill-cardcount">— flashcards</div>
+          <div class="pill" id="pill-quizcount">— quiz questions</div>
+        </div>
+      </div>
+
+      <div class="stat-grid">
+        <div class="stat-card"><div class="n" id="stat-reviewed">0</div><div class="l">Regs reviewed</div></div>
+        <div class="stat-card"><div class="n" id="stat-cards">0</div><div class="l">Flashcards seen</div></div>
+        <div class="stat-card"><div class="n" id="stat-quizzes">0</div><div class="l">Quizzes completed</div></div>
+        <div class="stat-card"><div class="n" id="stat-best">—</div><div class="l">Best quiz score</div></div>
+      </div>
+
+      <h3 style="margin-bottom:10px;">Progress by subpart</h3>
+      <div id="catProgressList"></div>
+
+      <div class="disclaimer">
+        Study aid only — not a substitute for the current eCFR text, your company's FAA-approved Operations Specifications, or the A220-300 AFM/FOM. Regulations are periodically amended; always verify citations against <a href="https://www.ecfr.gov/current/title-14/chapter-I/subchapter-G/part-121" target="_blank">ecfr.gov</a> before instructing from them.
+      </div>
+    </div>
+
+    <!-- LIBRARY -->
+    <div class="view" id="view-library">
+      <div class="topbar">
+        <div><h2 id="lib-title">Regulation Library</h2><div class="sub" id="lib-sub">All subparts</div></div>
+        <div class="searchbox"><input id="libSearch" placeholder="Search regs, keywords, citations..." oninput="renderLibrary()"></div>
+      </div>
+      <div id="libraryList"></div>
+    </div>
+
+    <!-- FLASHCARDS -->
+    <div class="view" id="view-flashcards">
+      <div class="topbar"><h2>Flashcards</h2></div>
+      <div class="fc-controls">
+        <select id="fcCategory" onchange="startDeck()"></select>
+        <button class="primary" onclick="startDeck()">Shuffle deck</button>
+        <span class="fc-hint">Click card to flip · use ← → to navigate</span>
+      </div>
+      <div class="fc-stage">
+        <div class="flashcard" id="flashcard" onclick="flipCard()">
+          <div class="flashcard-inner">
+            <div class="fc-face fc-front"><span class="fc-tag" id="fcTagFront"></span><div id="fcFrontText"></div></div>
+            <div class="fc-face fc-back"><span class="fc-tag" id="fcTagBack"></span><div id="fcBackText"></div></div>
+          </div>
+        </div>
+        <div class="fc-nav">
+          <button onclick="prevCard()">← Prev</button>
+          <span class="fc-count" id="fcCount">1 / 1</span>
+          <button onclick="nextCard()">Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUIZ -->
+    <div class="view" id="view-quiz">
+      <div class="topbar"><h2>Quiz Mode</h2></div>
+      <div id="quizArea"></div>
+    </div>
+
+    <!-- CALCULATOR -->
+    <div class="view" id="view-calculator">
+      <div class="topbar"><h2>Part 117 FDP Calculator</h2></div>
+      <div class="calc-card">
+        <p style="font-size:13.3px;color:var(--muted);margin-top:0;">Look up the maximum unaugmented Flight Duty Period under 14 CFR Part 117, Table B, based on a pilot's <b>acclimated report time</b> and <b>number of planned flight segments</b>. This is the calculation instructors most often teach new hires to eyeball at a glance.</p>
+        <div class="calc-row">
+          <div class="calc-field">
+            <label>Acclimated report time</label>
+            <select id="calcTime"></select>
+          </div>
+          <div class="calc-field">
+            <label># of flight segments</label>
+            <select id="calcLegs">
+              <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+              <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+              <option value="7">7 or more</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result">
+          <div class="num" id="calcResult">--</div>
+          <div class="lbl">Maximum unaugmented Flight Duty Period (hours) — 14 CFR Part 117 Table B</div>
+        </div>
+        <table class="fdp-table" id="fdpTable"></table>
+        <div class="reg-rw" style="margin-top:16px;">
+          <b>Why it matters:</b> Part 117 replaced the old Subpart Q duty-time rules after the 2009 crash of Colgan Air 3407, where NTSB found pilot fatigue could not be ruled out as a contributing factor. FDP limits shrink as report time drifts later into a pilot's circadian low (compare a 0600 report vs. a 0100 report) and as segment count climbs — both of which increase cumulative fatigue. Note: all-cargo Part 121 supplemental operations largely remain under the older Subpart S rules, not Part 117 — a distinction worth flagging for new hires who ask why their cargo-flying friends have different limits.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA: Categories
+========================================================= */
+const CATEGORIES = [
+  {id:'gen',      name:'General & Certification',            short:'General',   color:'#2563eb'},
+  {id:'manuals',  name:'Manuals & Recordkeeping',             short:'Manuals',   color:'#7c3aed'},
+  {id:'crew',     name:'Crew Qualification & Training',       short:'Training',  color:'#0891b2'},
+  {id:'duty',     name:'Flight/Duty Time & Rest',              short:'Duty Time', color:'#dc2626'},
+  {id:'equip',    name:'Instruments & Equipment',              short:'Equipment', color:'#059669'},
+  {id:'maint',    name:'Airworthiness & Maintenance',          short:'Maint.',    color:'#ea580c'},
+  {id:'ops',      name:'Flight Operations',                    short:'Ops',       color:'#4338ca'},
+  {id:'dispatch', name:'Dispatch & Operational Control',       short:'Dispatch',  color:'#0d9488'},
+  {id:'emerg',    name:'Emergency, Medical & Hazmat',          short:'Emergency', color:'#b91c1c'},
+];
+function catOf(id){return CATEGORIES.find(c=>c.id===id);}
+
+/* =========================================================
+   DATA: Regulations
+========================================================= */
+const REGS = [
+{cat:'gen', cite:'§121.1', title:'Applicability', summary:'Part 121 governs U.S. air carriers and commercial operators using airplanes with a passenger-seat configuration of 10 or more (or certain larger cargo aircraft) that conduct scheduled domestic, flag, or supplemental operations. It is the "top tier" operating rulebook — far more prescriptive than Part 135 or Part 91.', points:['Domestic = operations within the 48 contiguous states + D.C.','Flag = operations to Alaska, Hawaii, territories, or internationally','Supplemental = charter-type, non-scheduled large-aircraft operations','Sets the floor; individual Operations Specifications narrow it further'], rw:'Breeze Airways began flying in 2021 under Part 135 with Embraer E190/E195 jets, which fit under the smaller-aircraft threshold. As the airline grew its network and added larger aircraft — including the Airbus A220-300 — it transitioned to a full Part 121 domestic operating certificate. That single regulatory shift (121.1) is why Breeze now operates under the far more detailed rulebook you will be teaching from every day.'},
+{cat:'gen', cite:'§121.153', title:'Airplane Requirements: General', summary:'Every airplane used in Part 121 operations must hold a standard airworthiness certificate, be type-certificated for the kind of operation conducted, and be maintained under an FAA-approved program before it can carry passengers for hire.', points:['Standard (not Restricted/Experimental) airworthiness certificate required','Must be U.S.-registered for a U.S. Part 121 certificate holder','Airplane must conform to its type design and be in condition for safe operation'], rw:'When Breeze took delivery of its first A220-300s, each airframe had to be added to the carrier\'s FAA-approved maintenance program and certificated before flying a single revenue passenger — the same 121.153 chain of custody instructors reference when explaining why a brand-new airplane still can\'t just "go fly."'},
+{cat:'gen', cite:'OpSpecs (14 CFR 119/121 framework)', title:'Operations Specifications', summary:'OpSpecs are not one CFR section — they\'re the living, carrier-specific attachment to the operating certificate (issued under Part 119, referenced throughout Part 121) that spells out exactly which airports, routes, RNAV/RNP procedures, CAT II/III minimums, ETOPS/EDTO routes, and aircraft types a given carrier may actually use. Part 121 sets the general floor; OpSpecs define what\'s authorized in practice.', points:['Amended individually every time a carrier adds an aircraft type, route, or special authorization','Legally binding — flying outside your OpSpecs is a regulatory violation even if the CFR itself would allow it','Ground instructors teach "the reg" and "your OpSpecs" side by side'], rw:'Adding the A220-300 to Breeze\'s fleet required amending its OpSpecs to authorize the type, list new city pairs, and approve RNP AR approaches the A220\'s avionics support into terrain-challenged airports like Eagle County, CO (KEGE). New-hire pilots often confuse "what Part 121 allows" with "what our OpSpecs allow" — a distinction instructors have to drill in early.'},
+{cat:'gen', cite:'§121.171–121.197 (Subpart I)', title:'Airplane Performance Operating Limitations', summary:'A transport-category airplane\'s allowable takeoff and landing weights are limited by runway length, obstacles, climate, and — critically — the airplane\'s ability to climb safely on one engine inoperative (OEI) after V1.', points:['Takeoff weight limited by field length, obstacle clearance, and OEI climb gradient','Landing weight limited by field length at both destination and alternate','Performance data comes from the AFM, run through company performance software/EFB'], rw:'The A220-300\'s strong OEI climb performance and short-field capability were cited by Breeze as a reason for choosing the type — it can profitably serve shorter runways that would be marginal for other narrowbodies. Instructors use side-by-side performance charts to show students exactly how OEI climb gradient — not just raw thrust — drives max takeoff weight.'},
+{cat:'gen', cite:'§121.135', title:'Manual Contents (cross-ref)', summary:'See Manuals & Recordkeeping category — certification and manuals are tightly linked since a carrier cannot legally operate an aircraft type until its manuals for that type are FAA-accepted.', points:[], rw:''},
+
+{cat:'manuals', cite:'§121.133', title:'Preparation of Manual', summary:'Every certificate holder must prepare and keep current a manual for the use and guidance of flight, ground operations, and maintenance personnel in conducting its operations.', points:['Manual is the operational bridge between the CFR and day-to-day flying','Must be kept current — outdated manual content is a compliance problem, not just an inconvenience'], rw:'When Breeze introduced the A220, its Flight Operations Manual (FOM) and Aircraft Operating Manual (AOM) had to be substantially rewritten and formally FAA-accepted before day one of revenue service — instructors teach directly out of these company manuals far more often than out of the raw CFR text.'},
+{cat:'manuals', cite:'§121.135', title:'Manual Contents', summary:'Specifies the minimum required content of the operations manual: normal, abnormal, and emergency procedures; weight-and-balance procedures; minimum equipment list procedures; training information; and much more.', points:['Normal/abnormal/emergency procedures for each aircraft type','Weight & balance control procedures','MEL/CDL procedures','Crew qualification and training program summaries'], rw:'This is the reg that dictates the table of contents new-hire ground school is really teaching from — every chapter of an A220 FOM/AOM traces back to a 121.135 requirement.'},
+{cat:'manuals', cite:'§121.137', title:'Distribution of Manuals', summary:'Manuals (or the relevant parts) must be available to crewmembers, kept current, and revisions distributed and incorporated promptly.', points:['Applies whether the manual is paper or electronic (EFB)','Revision control is a certificate-holder responsibility, not a "nice to have"'], rw:'Airlines now push manual revisions to pilot iPads/EFBs. A common instructor talking point: flying a checkride or a line flight off an outdated FOM page is a classic, entirely avoidable violation — always verify the effective revision before class or a sim session.'},
+{cat:'manuals', cite:'§121.141', title:'Airplane Flight Manual (AFM)', summary:'The FAA-approved Airplane Flight Manual (produced by the manufacturer — Airbus, in the A220\'s case) must be carried aboard and its limitations, procedures, and performance data honored.', points:['Distinct from the company FOM/AOM, which builds procedures around AFM limits','AFM limitations (speeds, weights, systems limits) are certificated and cannot be exceeded by company policy'], rw:'New hires sometimes assume the FOM and AFM are interchangeable. Instructors draw the line clearly: the AFM sets the hard limits (e.g., VMO/MMO, structural weights); the FOM tells the crew how the company wants those limits operated within.'},
+{cat:'manuals', cite:'§121.683–121.685', title:'Crewmember Record Keeping', summary:'Certificate holders must maintain current records of each crewmember\'s qualifications, training, checks, and — tied to Part 117 — duty and rest history.', points:['Records must show currency for each type/position flown','Feeds directly into scheduling and duty-time compliance systems'], rw:'When the NTSB investigated Colgan 3407, incomplete/undisclosed pilot records became a major finding — leading to the FAA\'s Pilot Records Database (PRD), which strengthened how carriers like Breeze must document and check training history before a pilot ever sits in an A220 sim.'},
+{cat:'manuals', cite:'§121.703', title:'Mechanical Reliability Reports', summary:'Certificate holders must report certain in-flight failures, malfunctions, or defects to the FAA within a specified time — a key input to fleet-wide trend monitoring.', points:['Covers engine, structural, flight control, and other critical system events','Feeds the Continuing Analysis and Surveillance System (CASS, §121.374)'], rw:'The undetected fatigue crack behind Southwest 1380 (2018) is the textbook case for why reliability reporting and trend analysis matter — a documented, analyzed pattern of similar defects across the fleet is exactly what this reporting chain is designed to surface before a blade fails in flight.'},
+
+{cat:'crew', cite:'§121.385', title:'Composition of Flight Crew', summary:'Minimum flight crew complement is set by the airplane type certificate and the operator\'s approved manual — carriers may require more crew than the bare CFR minimum for a given route or duty length.', points:['Two-pilot minimum crew is typical for the A220-300','Augmented crews (3rd/4th pilot) required for some long-duration flag/ETOPS-type operations'], rw:'Since Breeze\'s A220-300 network is domestic and stage lengths are relatively short, augmented crewing rarely applies — but instructors still cover it so new hires understand why long-haul colleagues at other carriers fly with relief pilots.'},
+{cat:'crew', cite:'§121.400–121.401', title:'Training Program: General', summary:'Every certificate holder must establish and get FAA approval for a structured training program — ground and flight — covering initial, transition, upgrade, differences, and recurrent training for every crew position and aircraft type it operates.', points:['Curriculum must be tailored to the specific airplane and crew position','Approved by the FAA\'s assigned Principal Operations Inspector (POI)','Ground instructors work inside an approved curriculum — not off personal notes'], rw:'This is, quite literally, the regulation that creates your job. Before Breeze\'s A220 initial/transition ground school could run, the entire curriculum — including your lesson plans and testing standards — had to be individually FAA-approved.'},
+{cat:'crew', cite:'§121.404', title:'Crew Resource Management (CRM) Training', summary:'CRM and threat-and-error management (TEM) training must be integrated throughout initial and recurrent training — not taught as a one-time, stand-alone class.', points:['Covers communication, workload management, monitoring/cross-checking, and decision-making','Recurrent, not "one and done"'], rw:'NTSB found breakdowns in monitoring and crew communication contributed to Colgan 3407; the accident — along with several others — pushed CRM from an informal "soft skills" topic into a hard training requirement woven through every phase of Part 121 training.'},
+{cat:'crew', cite:'§121.417', title:'Crewmember Emergency Training', summary:'All crewmembers must receive recurring, hands-on emergency training covering evacuation, firefighting, ditching, decompression, and use of emergency equipment.', points:['Hands-on, not just lecture — actual equipment handling and evacuation drills','Recurrent interval set by the approved training program'], rw:'The successful 2009 ditching of US Airways 1549 in the Hudson River is the standard positive-outcome case study: the evacuation went as well as it did in large part because the crew had drilled exactly this kind of training.'},
+{cat:'crew', cite:'§121.434', title:'Pilots: Retesting After Failure', summary:'Sets requirements around remedial training and retesting for a pilot who fails a proficiency check, competency check, or knowledge test — a pilot can\'t simply retake a checkride cold.', points:['Additional training generally required before retest','Pattern of failures can trigger a more formal remedial track'], rw:'NTSB found Colgan\'s captain had a documented history of unsatisfactory checkride performance with no formal remedial program in place — a gap regulators closed by tightening expectations around retesting and remedial training industry-wide.'},
+{cat:'crew', cite:'§121.436', title:'Pilot Qualification: ATP-CTP / "1,500-Hour Rule"', summary:'First officers in Part 121 operations must hold an Airline Transport Pilot (ATP) certificate and have completed an Airline Transport Pilot Certification Training Program (ATP-CTP) before being hired into the seat.', points:['Grew directly out of the Airline Safety and FAA Extension Act of 2010','Requires 1,500 total flight hours (with some reduced-hour academic pathways)','ATP-CTP adds structured academic + sim training beyond the written/practical test'], rw:'This rule exists because of Colgan 3407. Every new-hire first officer at Breeze completes ATP-CTP and holds an ATP before starting 121 indoctrination — it\'s one of the first things new hires ask about, and one of the clearest "this rule has a name and a date" teaching moments in the whole syllabus.'},
+{cat:'crew', cite:'§121.441', title:'Proficiency Checks', summary:'Pilots must satisfactorily complete a periodic simulator proficiency check (commonly every 12 calendar months, 6 months for some operations/seats) to remain qualified to act as a required crewmember.', points:['Conducted by a check airman or FAA inspector in an approved simulator','Failure triggers §121.434 retesting/remedial requirements'], rw:'A220 line pilots at Breeze cycle through recurrent sim proficiency checks on this rhythm — instructors often build recurrent ground school modules to run just ahead of the sim check so the material is fresh.'},
+
+{cat:'duty', cite:'14 CFR Part 117 (overview)', title:'Flight, Duty & Rest Requirements: Flightcrew Members', summary:'Part 117 (effective 2014) replaced the old Subpart Q duty-time rules for most passenger Part 121 operations with a single, fatigue-science-based framework covering Flight Duty Period (FDP) limits, cumulative flight-time limits, and minimum rest.', points:['Applies to scheduled and many non-scheduled passenger operations','All-cargo Part 121 supplemental operators largely remain under the older Subpart S rules — a frequent source of new-hire confusion','Built around circadian science, not a flat "8 hours in 24" rule'], rw:'Part 117 exists because of Colgan 3407. NTSB could not rule out fatigue as a contributing factor, and Congress mandated a science-based rest rule in response — it is arguably the single most consequential regulatory outcome of that accident, alongside ATP-CTP.'},
+{cat:'duty', cite:'§117.11 / §117.13 & Table B', title:'Flight Duty Period (FDP) Limits', summary:'Maximum unaugmented FDP is determined by cross-referencing the pilot\'s acclimated scheduled start time against the number of planned flight segments (Table B) — later start times and more segments both shrink the allowable FDP.', points:['Ranges roughly 9–14 hours for unaugmented (2-pilot) crews','Early-morning/late-night start times carry the tightest limits (circadian low)','Try the interactive FDP Calculator tab to internalize this table'], rw:'A 0500 report for a 1-leg day allows up to 12 hours; the same pilot reporting at 0300 is capped at just 9 hours — even though it\'s objectively "later." Instructors use this exact contrast to show students that Part 117 is built around circadian biology, not simple clock math.'},
+{cat:'duty', cite:'§117.15 / §117.17', title:'Augmented & Extended FDP Operations', summary:'Carriers may extend the FDP beyond unaugmented limits when carrying additional (augmenting) crewmembers who can rotate through an approved rest facility, per Table C.', points:['Requires Class 1, 2, or 3 rest facility depending on the extension sought','More relevant to long-haul flag/ETOPS operations than typical domestic A220 turns'], rw:'Ground instructors at short-haul domestic carriers like Breeze usually spend less time here than at long-haul flag carriers — but it\'s still worth covering so pilots understand why an international-flying friend\'s schedule looks so different.'},
+{cat:'duty', cite:'§117.21', title:'Reserve Status', summary:'Pilots on reserve have limits on how long they can be held available for assignment (Reserve Availability Period, generally up to 14 hours) and specific notice requirements for short-call reserve.', points:['Reserve Availability Period (RAP) capped at 14 hours','Short-call reserve requires a defined notification/report-time window'], rw:'Reserve rules are a frequent early-career sticking point — new-hire A220 first officers often start their careers largely on reserve, so understanding exactly when the RAP clock starts and stops is a practical, not just academic, skill.'},
+{cat:'duty', cite:'§117.25', title:'Rest Period Requirements', summary:'Pilots must receive a minimum of 10 consecutive hours of rest before an FDP, including an opportunity for at least 8 uninterrupted hours of sleep, entirely free of all duty.', points:['10-hour minimum rest, not just "off duty"','Must include a real, protected sleep opportunity — not just time off the clock','Commuting time is the pilot\'s own responsibility, but carriers must give a fair rest opportunity'], rw:'Both Colgan 3407 pilots had commuted long distances before the accident flight and had no company-provided crew rest facility; the NTSB\'s findings on commuting-related fatigue helped shape today\'s clearer rest-opportunity language.'},
+{cat:'duty', cite:'§117.9', title:'Fatigue Risk Management (FRMS)', summary:'Carriers may use an FAA-approved Fatigue Risk Management System as a data-driven alternative to some prescriptive Part 117 limits, provided it delivers an equivalent or better level of safety.', points:['Requires FAA approval based on fatigue science and safety data','Uncommon for smaller domestic carriers; more typical at large, complex ETOPS operators'], rw:'Even where a carrier doesn\'t run a full FRMS, instructors reference it so new hires understand fatigue reporting is a formal safety channel, not an informal excuse — and that reporting fatigue without reprisal is a protected safety practice.'},
+
+{cat:'equip', cite:'§121.303', title:'Airplane Instruments and Equipment: General', summary:'All installed instruments and equipment must be an approved type, properly installed, and in operable condition appropriate to the kind of operation being conducted (day/night, VFR/IFR, icing, overwater, etc.).', points:['"Approved type" ties back to the aircraft\'s type certificate','Equipment requirements scale with the kind of operation flown, not a single fixed list'], rw:'An A220 dispatched for a night IFR flight into icing conditions must have a materially different (and more complete) working-equipment list than the same airplane on a clear-day short hop — instructors use this to introduce the MEL relationship early.'},
+{cat:'equip', cite:'§121.305', title:'Flight and Navigational Equipment', summary:'Requires redundant flight instruments (attitude, heading, airspeed, altitude) and navigation equipment appropriate to the routes flown, recognizing that a single instrument failure can\'t be allowed to become a safety-of-flight event.', points:['Redundancy is the core concept — no single point of failure for primary flight data','Navigation equipment must match the specific routes/approaches authorized in OpSpecs'], rw:'The A220\'s modern glass cockpit and multiple independent air data/attitude sources are a direct, contemporary expression of this decades-old redundancy requirement — instructors can trace the reg straight to the flight deck architecture.'},
+{cat:'equip', cite:'§121.343–121.344', title:'Flight Data Recorders (FDR)', summary:'Requires transport-category turbine airplanes to carry an FDR that captures a defined set of flight parameters (altitude, airspeed, heading, attitude, control positions, and more) throughout each flight.', points:['Parameter count/complexity scales with aircraft age and type','Critical accident-investigation tool — this is where NTSB gets its objective flight data'], rw:'FDR data from Southwest 1380 and countless other events is what let investigators precisely reconstruct the sequence of failures — instructors can point out that every A220 flight is quietly generating the same kind of record.'},
+{cat:'equip', cite:'§121.359', title:'Cockpit Voice Recorders (CVR)', summary:'Requires a CVR capturing flight-deck audio, with a minimum retention duration set by rule — recently extended by the FAA from 2 hours to 25 hours of continuous recording for newly-manufactured and (on a phase-in schedule) retrofitted aircraft.', points:['Older rule (2-hour loop) often allowed critical audio to be overwritten before recovery','Extended retention was pushed specifically because investigators lost CVR data on several incidents when aircraft kept running after an event'], rw:'Point this one out as a "know the current number" trap: many instructors and even some pilots still say "2 hours" from memory. Confirm the retention requirement your specific fleet\'s recorders meet before teaching it as fact.'},
+{cat:'equip', cite:'§121.356', title:'Terrain Awareness and Warning System (TAWS)', summary:'Requires turbine-powered Part 121 airplanes to be equipped with a TAWS that provides alerts for excessive terrain closure rate, imminent controlled flight into terrain (CFIT), and related hazards.', points:['Directly targets CFIT — historically one of the deadliest accident categories','Provides both caution and warning-level alerts with escalating urgency'], rw:'CFIT accidents dropped sharply industry-wide after TAWS/EGPWS mandates — instructors often show a "before TAWS / after TAWS" accident-rate comparison to make the point concrete.'},
+{cat:'equip', cite:'§121.357', title:'Airborne Weather Radar', summary:'Requires functioning airborne weather radar for turbine-powered airplanes so crews can identify and avoid hazardous convective weather.', points:['Required equipment for dispatch under most conditions','Feeds directly into the deviation/routing decisions covered in Flight Operations'], rw:'A220 weather radar imagery is a staple of thunderstorm-avoidance training — instructors pair this reg with real ATC/weather-deviation scenarios so new hires connect the equipment requirement to actual decision-making.'},
+
+{cat:'maint', cite:'§121.363', title:'Airworthiness Responsibility', summary:'The certificate holder — not the mechanic, not the manufacturer — bears primary responsibility for the airworthiness of its aircraft, including the performance of maintenance, preventive maintenance, and alterations.', points:['Responsibility cannot be delegated away, even when maintenance is contracted out','Ties directly into the carrier\'s CAMP and CASS programs'], rw:'Even when Breeze contracts heavy maintenance to an outside MRO, the airline itself remains legally on the hook under 121.363 for the resulting airworthiness of the aircraft — a distinction instructors use to explain why oversight programs exist even for outsourced work.'},
+{cat:'maint', cite:'§121.369 / §121.373', title:'Continuous Airworthiness Maintenance Program (CAMP)', summary:'Requires an FAA-approved, carrier-specific maintenance manual and program describing required inspections, intervals, and procedures for each aircraft type operated.', points:['Individually approved per aircraft type — a new type means a new/amended CAMP','Sets the inspection cadence maintenance and flight crews both rely on'], rw:'Adding the A220-300 required Breeze to stand up an entirely new CAMP chapter specific to that airframe and its Pratt & Whitney PW1500G engines — separate from the CAMP governing its Embraer fleet.'},
+{cat:'maint', cite:'§121.374', title:'Continuing Analysis and Surveillance System (CASS)', summary:'Requires the carrier to continually analyze the effectiveness of its own maintenance program, identify trends and deficiencies, and take corrective action — a self-monitoring feedback loop, not a one-time inspection checklist.', points:['Looks for patterns across the fleet, not just isolated write-ups','Deficiencies found through CASS must be corrected, with the fix tracked for effectiveness'], rw:'Southwest 1380 (2018) is the defining case study: NTSB found the fatal fan-blade fatigue crack likely predated a 2012 overhaul and went undetected by the inspection method then in use. The accident triggered an FAA Airworthiness Directive requiring more sensitive eddy-current/ultrasonic inspections fleet-wide — exactly the kind of program correction CASS is designed to drive, ideally before a failure rather than after.'},
+{cat:'maint', cite:'§121.628', title:'Minimum Equipment List (MEL)', summary:'Authorizes dispatch with specified inoperative equipment under defined conditions, using a carrier-specific MEL derived from the FAA/manufacturer Master Minimum Equipment List (MMEL).', points:['MEL is always more restrictive than or equal to the MMEL, never less','Each item carries specific conditions/procedures (e.g., "(M)" maintenance and "(O)" operations procedures)','Misreading or misapplying an MEL placard is a common, avoidable violation'], rw:'Ground instructors spend real classroom time teaching new hires how to actually read an A220 MEL entry end-to-end — the placard, the maintenance procedure, and the operations procedure all have to line up before dispatch is legal.'},
+{cat:'maint', cite:'Subpart AA (§121.1101–121.1119)', title:'Continued Airworthiness & Safety Improvements', summary:'Covers aging-aircraft safety programs, fuel tank flammability reduction, and Widespread Fatigue Damage (WFD) Limit of Validity requirements for transport-category airplanes.', points:['Fuel Tank Flammability Reduction (nitrogen inerting or equivalent) traces to the 1996 TWA 800 center-tank explosion','WFD/Limit of Validity rules address structural fatigue as airframes age'], rw:'Every large transport airplane manufactured today, including A220 variants, must comply with fuel tank flammability requirements that exist because of TWA 800 — a clear example of a single accident reshaping design and maintenance rules decades later.'},
+
+{cat:'ops', cite:'§121.533 / §121.535', title:'Responsibility for Operational Control', summary:'For domestic operations, the Pilot in Command and the aircraft dispatcher share joint responsibility for operational control — initiating, conducting, and terminating a flight safely. Flag/supplemental operations have parallel provisions.', points:['"Operational control" is a specific, legally defined shared authority — not just the PIC alone','Either party can (and must) refuse to release/continue a flight they believe unsafe'], rw:'Comair 5191 (Lexington, 2006) attempted takeoff from the wrong, too-short runway. It\'s a frequently taught case for why operational control isn\'t just paperwork — cross-checks between crew, dispatch, and ATC/NOTAM information are supposed to catch exactly this kind of error before it becomes fatal.'},
+{cat:'ops', cite:'§121.639 / §121.645', title:'Fuel Requirements', summary:'Sets minimum fuel a flight must carry: enough to fly to the destination, then to the filed alternate (if required), plus a fixed reserve (commonly 45 minutes at normal cruise consumption for domestic operations).', points:['Reserve fuel is a hard floor, not a suggestion','"Minimum fuel" and "fuel emergency" are distinct, defined ATC phraseology tied to this concept'], rw:'Avianca 052 (1990) ran low on fuel after repeated holding near JFK and crashed short of the runway — investigators found the crew never clearly declared a fuel emergency to ATC. It remains a standard teaching case for why precise fuel-status phraseology, not just internal awareness of a fuel problem, is critical.'},
+{cat:'ops', cite:'§121.651', title:'Takeoff and Landing Weather Minimums', summary:'A carrier may not take off or land below the weather minimums authorized in its OpSpecs for that airport/approach — which, with special authorizations (e.g., CAT II/III, RNP AR), may actually be lower than the minimums published for the general public.', points:['Minimums are airport- and approach-specific, not one flat number','Authorization to use lower minimums requires specific crew, aircraft, and airport certification'], rw:'An A220 crew with CAT III autoland certification and an airport equipped for it may legally land in visibility that would ground an aircraft/crew without that authorization — instructors use this to show why "the weather" alone doesn\'t answer whether a flight is legal.'},
+{cat:'ops', cite:'§121.629', title:'Ground & Airborne Icing (Clean Aircraft Concept)', summary:'Prohibits takeoff with frost, ice, or snow adhering to critical surfaces (wings, control surfaces, engine inlets, etc.) and requires an approved deicing/anti-icing program with holdover-time procedures.', points:['"Clean aircraft concept" — zero tolerance for contamination on critical surfaces, not "a little frost is fine"','Holdover time (HOT) tables tell crews how long a given fluid/weather combination remains effective'], rw:'Air Florida 90 (Washington, D.C., 1982) crashed into the Potomac after inadequate deicing and improper use of engine anti-ice; it remains the foundational case study behind today\'s clean-aircraft concept and holdover-time training every winter ground school cycle.'},
+{cat:'ops', cite:'§121.542', title:'Flight Crewmember Duties (Sterile Cockpit Rule)', summary:'Prohibits crewmembers from performing non-essential duties or engaging in non-essential conversation during critical phases of flight — generally below 10,000 feet, except at cruise — to keep focus on flying the airplane.', points:['"Critical phases of flight" = taxi, takeoff, landing, and all operations below 10,000 ft (except cruise)','Applies to both flight-deck and non-essential cabin communication with the flight deck'], rw:'The sterile cockpit rule was created in 1981 after several accidents involving distracted crews (e.g., Eastern 212, 1974). Notably, NTSB found the Colgan 3407 crew had violated sterile cockpit procedures during their approach — showing this isn\'t just an old rule from the \'80s, but one still actively enforced and still occasionally broken with serious consequences.'},
+{cat:'ops', cite:'§121.665 / §121.693', title:'Weight and Balance Control', summary:'Requires an approved system ensuring every flight is loaded within the airplane\'s certificated weight and center-of-gravity limits before dispatch — covering passengers, bags, cargo, and fuel.', points:['CG errors can affect controllability, not just efficiency','Modern systems (like an A220\'s EFB-based load-and-trim sheet) automate much of this, but the underlying reg requirement is unchanged'], rw:'Instructors often walk students through a manual weight-and-balance calculation before introducing the automated EFB tool, specifically so pilots understand what the software is actually checking — and can sanity-check it if something looks wrong.'},
+
+{cat:'dispatch', cite:'§121.601', title:'Dispatching Authority: Domestic Operations', summary:'No domestic Part 121 flight may begin without a dispatch release, jointly authorized by a certificated aircraft dispatcher and the Pilot in Command — both must agree the flight can be conducted safely.', points:['Dispatcher holds an FAA Aircraft Dispatcher certificate — a distinct airman certificate','Joint authorization means either party can stop the flight'], rw:'This dual-authority structure is unique to domestic/flag dispatch-system operations (as opposed to some supplemental/on-demand carriers that use PIC-only "flight release"). New hires moving from smaller Part 135 operations often need this contrast explained explicitly.'},
+{cat:'dispatch', cite:'§121.613', title:'Dispatch Release: Contents', summary:'Specifies the required contents of a dispatch release: aircraft identification, trip number, route, minimum fuel supply, and alternate airport(s) if required — the legal document authorizing the flight.', points:['A flight without a valid, complete release is not legal to depart','Amendments en route require redispatch under §121.603'], rw:'Instructors have new hires actually read a real dispatch release line by line early in training — it looks routine, but it\'s the legal backbone of every single domestic Part 121 departure.'},
+{cat:'dispatch', cite:'§121.615', title:'Communication and Navigation Facilities', summary:'Requires that adequate communication and navigation facilities be available along the route and at the destination/alternate for the flight to be dispatched.', points:['Ties dispatch legality to ground infrastructure, not just aircraft equipment','Outages (NOTAMed navaids, etc.) can affect dispatch legality even with a fully functioning aircraft'], rw:'A NOTAMed-out ILS at a destination can force a dispatcher to add or change an alternate even though the A220\'s onboard equipment is fully serviceable — a good example of how dispatch legality depends on more than just the airplane.'},
+{cat:'dispatch', cite:'§121.617 / §121.619 / §121.621', title:'Alternate Airport Requirements ("1-2-3" Rule)', summary:'An alternate airport is required in the dispatch release unless, for the period one hour before to one hour after the estimated time of arrival, forecast weather at the destination meets specified ceiling and visibility margins above the lowest usable approach minimums.', points:['Commonly nicknamed the "1-2-3" rule from its planning window and margins','If an alternate is required, it must itself meet specific weather minimums to be listed'], rw:'This is one of the most-tested practical concepts in dispatch training — instructors typically build several worked weather-forecast examples so new hires can practice applying the rule rather than just reciting it.'},
+{cat:'dispatch', cite:'§121.557 / §121.558', title:'In-Flight Emergency Authority', summary:'In an in-flight emergency requiring immediate action, the Pilot in Command may deviate from any rule in Part 121 (and applicable Part 91 rules) to the extent required to meet that emergency — and must report the deviation.', points:['Authority exists precisely because rules can\'t anticipate every emergency scenario','Deviation must be reported to the certificate holder, which typically also notifies the FAA'], rw:'US Airways 1549\'s decision to ditch in the Hudson rather than attempt a return to LaGuardia is a clear real-world exercise of this authority — the captain deviated from normal procedure because the emergency demanded it, and the outcome vindicated the judgment call the rule exists to protect.'},
+
+{cat:'emerg', cite:'§121.309 / §121.310', title:'Emergency Equipment: General & Additional', summary:'Sets required emergency equipment based on passenger seating capacity and route (e.g., flashlights, megaphones, protective breathing equipment, and — for extended overwater routes — additional flotation and signaling gear).', points:['Requirements scale with seating configuration, not a single fixed list','Extended overwater operations trigger meaningfully more equipment'], rw:'A domestic A220 flight over land carries a different required-equipment set than the same airframe flying a route with extended overwater segments — instructors use route maps to make this scaling concrete rather than abstract.'},
+{cat:'emerg', cite:'§121.339–121.341', title:'Overwater Emergency Equipment', summary:'For extended overwater operations, requires life vests (or equivalent flotation) for each occupant, life rafts of sufficient capacity, an ELT, and pyrotechnic signaling devices.', points:['"Extended overwater" is a specific, defined distance threshold from shore','Raft capacity must cover full occupancy, not just a portion'], rw:'US Airways 1549\'s 2009 Hudson River ditching is the standard positive case study: required life vests, evacuation slides/rafts, and the crew\'s emergency training (§121.417) all functioned essentially as designed, contributing to zero fatalities in a fully successful water landing.'},
+{cat:'emerg', cite:'§121.803 / §121.805', title:'Emergency Medical Kit & AED (Subpart X)', summary:'Requires an enhanced Emergency Medical Kit (EMK) and an Automated External Defibrillator (AED) aboard, along with training for crewmembers in their use.', points:['AED requirement followed years of advocacy after in-flight cardiac events with no onboard defibrillation capability','Crew must be trained, not just have the equipment present'], rw:'AED and EMK checks are now a routine part of preflight crew duties — instructors tie the requirement back to real in-flight medical events that exposed the gap this rule closed.'},
+{cat:'emerg', cite:'Subpart Z (§121.1001–121.1007)', title:'Hazardous Materials Training', summary:'Requires recurrent hazmat training for all employees who handle, accept, load, or could reasonably encounter hazardous materials — including flight crew, gate agents, and ramp personnel, not just cargo specialists.', points:['Applies broadly across job functions, not only dedicated cargo staff','Covers both declared hazmat and recognizing signs of undeclared/mislabeled hazmat'], rw:'ValuJet 592 (1996, Everglades) crashed after improperly packaged and mislabeled chemical oxygen generators, carried as cargo, ignited in flight — killing all aboard. The accident directly strengthened Subpart Z training requirements and remains the definitive case for why hazmat awareness is a Part 121 ground-training topic for far more than just cargo handlers.'},
+{cat:'emerg', cite:'§121.317 / §121.318', title:'Passenger Briefing & Exit Row Seating', summary:'Requires standardized passenger safety briefings (oral and/or briefing card) and sets specific physical/cognitive ability criteria passengers must meet to occupy an exit row seat.', points:['Briefing content is prescribed, not left to crew discretion','Exit row criteria exist because those passengers may need to operate an exit and assist in an evacuation'], rw:'Gate agents and flight attendants are trained to screen exit-row seating criteria before every flight — a small, routine-feeling task that traces directly back to evacuation-effectiveness studies following past accidents.'},
+];
+
+/* =========================================================
+   DATA: Flashcards
+========================================================= */
+const FLASHCARDS = [
+{cat:'gen', f:'What does "operational control" mean under Part 121 domestic operations, and who holds it?', b:'The exercise of authority over initiating, conducting, and terminating a flight. Under §121.533, it is held jointly by the PIC and the aircraft dispatcher — either can refuse to release or continue a flight deemed unsafe.'},
+{cat:'gen', f:'Domestic vs. Flag vs. Supplemental — what\'s the difference?', b:'Domestic = within the 48 contiguous states/D.C. Flag = to Alaska, Hawaii, territories, or international. Supplemental = charter-type, non-scheduled large-aircraft operations.'},
+{cat:'gen', f:'What is an "Operations Specification" (OpSpec)?', b:'A carrier-specific, legally binding attachment to the operating certificate listing exactly which aircraft, routes, airports, and special authorizations (RNP AR, CAT II/III, ETOPS) that carrier may use — narrower than the CFR alone.'},
+{cat:'gen', f:'What certificate did Breeze Airways originally hold, and when did it move to Part 121?', b:'Breeze began under Part 135 in 2021 with E190/E195 jets, then obtained a Part 121 domestic operating certificate in December 2022 as it grew its network and fleet.'},
+{cat:'gen', f:'What CFR section covers airplane performance operating limitations (takeoff/landing weight limits)?', b:'§121.171–121.197 (Subpart I) — weight is limited by field length, obstacles, and one-engine-inoperative (OEI) climb performance.'},
+
+{cat:'manuals', f:'What must §121.135 manual contents include, at minimum?', b:'Normal/abnormal/emergency procedures, weight-and-balance procedures, MEL/CDL procedures, and crew training/qualification information, among other required items.'},
+{cat:'manuals', f:'What\'s the difference between the AFM and the FOM?', b:'The AFM (Airplane Flight Manual, manufacturer-produced) sets certificated hard limits. The FOM (Flight Operations Manual, carrier-produced) tells crews how the company operates within those AFM limits.'},
+{cat:'manuals', f:'What database resulted partly from Colgan 3407\'s record-keeping findings?', b:'The FAA\'s Pilot Records Database (PRD), strengthening how carriers document and verify pilot training/performance history before hiring/upgrading.'},
+{cat:'manuals', f:'What program does §121.703 mechanical reliability reporting feed into?', b:'The Continuing Analysis and Surveillance System (CASS), §121.374 — fleet-wide trend monitoring of defects and failures.'},
+{cat:'manuals', f:'Who is responsible for distributing manual revisions and ensuring crews use the current version?', b:'The certificate holder, per §121.137 — including on EFBs/iPads, not just paper manuals.'},
+
+{cat:'crew', f:'What created the "1,500-hour rule" and ATP-CTP requirement?', b:'The Airline Safety and FAA Extension Act of 2010, enacted after the 2009 Colgan Air 3407 crash — codified at §121.436.'},
+{cat:'crew', f:'What is CRM/TEM training, and how often must it occur?', b:'Crew Resource Management / Threat and Error Management — training on communication, workload management, and monitoring. Required to be integrated throughout initial AND recurrent training, not one-time (§121.404).'},
+{cat:'crew', f:'What happens when a pilot fails a proficiency check?', b:'Under §121.434, additional training is generally required before retesting; a pattern of failures can trigger a formal remedial program.'},
+{cat:'crew', f:'How often must pilots complete a proficiency check?', b:'Typically every 12 calendar months (some seats/operations require 6 months), per §121.441, in an approved simulator.'},
+{cat:'crew', f:'What does §121.417 require regarding emergency training?', b:'Recurring, hands-on training in evacuation, firefighting, ditching, decompression, and emergency equipment use for all crewmembers.'},
+{cat:'crew', f:'Where is the regulation that literally requires an FAA-approved training program (i.e., creates the ground instructor role)?', b:'§121.400–121.401, Training Program: General.'},
+
+{cat:'duty', f:'What replaced the old Subpart Q flight/duty rules for most passenger 121 operations, and when?', b:'14 CFR Part 117, effective January 2014 — built on fatigue science following the Colgan 3407 accident.'},
+{cat:'duty', f:'What two variables determine max unaugmented FDP under Table B?', b:'The pilot\'s acclimated scheduled report time and the number of planned flight segments.'},
+{cat:'duty', f:'What is the minimum rest period under §117.25, and what must it include?', b:'10 consecutive hours, including an opportunity for at least 8 uninterrupted hours of sleep, free of all duty.'},
+{cat:'duty', f:'What is the maximum Reserve Availability Period (RAP) under §117.21?', b:'14 hours.'},
+{cat:'duty', f:'Which Part 121 operations are NOT covered by Part 117, and what rules do they use instead?', b:'Most all-cargo Part 121 supplemental operations — they largely remain under the older Subpart S duty-time rules.'},
+{cat:'duty', f:'What is an FRMS?', b:'Fatigue Risk Management System — an FAA-approved, data-driven alternative to some prescriptive Part 117 limits (§117.9), used mainly by large/complex operators.'},
+{cat:'duty', f:'Per Table B, does an FDP starting at 0300 or 0600 allow more duty time for the same number of legs?', b:'0600 allows more — early-morning starts near the circadian low (roughly 0000–0400) carry the tightest FDP limits regardless of segment count.'},
+
+{cat:'equip', f:'What is required for redundancy of primary flight instruments under §121.305?', b:'Attitude, heading, airspeed, and altitude information must be available with redundancy so no single instrument failure removes critical flight data.'},
+{cat:'equip', f:'What is TAWS, and what accident category does it primarily target?', b:'Terrain Awareness and Warning System (§121.356) — targets Controlled Flight Into Terrain (CFIT).'},
+{cat:'equip', f:'What was the CVR retention requirement historically, and how has it changed?', b:'Historically 2 hours; the FAA has moved to extend retention to 25 hours for newly manufactured/retrofitted aircraft, after investigators lost audio on several events. Always confirm the current figure and your fleet\'s equipage before teaching it as settled fact.'},
+{cat:'equip', f:'What does an FDR record, generally speaking?', b:'A defined set of flight parameters — altitude, airspeed, heading, attitude, and control positions, among others — throughout each flight (§121.343–344).'},
+{cat:'equip', f:'Why is airborne weather radar required equipment under §121.357?', b:'To let crews identify and avoid hazardous convective weather en route.'},
+
+{cat:'maint', f:'Who bears primary legal responsibility for aircraft airworthiness, even when maintenance is contracted out?', b:'The certificate holder (the airline), under §121.363 — responsibility cannot be delegated away.'},
+{cat:'maint', f:'What is a CAMP?', b:'Continuous Airworthiness Maintenance Program — an FAA-approved, aircraft-type-specific maintenance manual/program (§121.369/373).'},
+{cat:'maint', f:'What is CASS, and what accident is it most associated with as a teaching case?', b:'Continuing Analysis and Surveillance System (§121.374) — a self-monitoring program to catch maintenance trends/deficiencies. Associated with Southwest 1380 (2018), where an undetected fan-blade fatigue crack led to a fatality and a fleet-wide inspection AD.'},
+{cat:'maint', f:'What must an MEL entry never be, relative to the MMEL?', b:'Less restrictive — a carrier MEL must always be as restrictive as, or more restrictive than, the manufacturer/FAA Master MEL.'},
+{cat:'maint', f:'What accident drove today\'s fuel tank flammability reduction requirements (Subpart AA)?', b:'TWA Flight 800 (1996) — center fuel tank explosion attributed to a probable ignition source in a nearly-empty, vapor-filled tank.'},
+
+{cat:'ops', f:'What is the sterile cockpit rule, and when does it apply?', b:'§121.542 — prohibits non-essential duties/conversation during critical phases of flight (taxi, takeoff, landing, and all operations below 10,000 ft except cruise).'},
+{cat:'ops', f:'What accident led to the creation of the sterile cockpit rule in 1981?', b:'Several accidents involving crew distraction, notably Eastern Air Lines Flight 212 (1974); notably, the Colgan 3407 crew was also found to have violated sterile cockpit procedures.'},
+{cat:'ops', f:'What is the "clean aircraft concept"?', b:'Zero tolerance for frost, ice, or snow on critical surfaces before takeoff (§121.629) — no takeoff with contamination present, regardless of amount.'},
+{cat:'ops', f:'What accident is most associated with deicing/clean aircraft training?', b:'Air Florida Flight 90 (Washington, D.C., 1982) — inadequate deicing and improper engine anti-ice use contributed to the crash into the Potomac River.'},
+{cat:'ops', f:'What is the standard domestic fuel reserve requirement under §121.639/645?', b:'Enough fuel to reach the destination, then the alternate (if required), plus a 45-minute reserve at normal cruise consumption.'},
+{cat:'ops', f:'What accident illustrates the importance of clear fuel-emergency phraseology?', b:'Avianca Flight 052 (1990) — crashed after running low on fuel near JFK without clearly declaring a fuel emergency to ATC.'},
+{cat:'ops', f:'What does §121.651 govern?', b:'Takeoff and landing weather minimums — a carrier cannot operate below its OpSpecs-authorized minimums for a given airport/approach.'},
+
+{cat:'dispatch', f:'What two parties must jointly authorize a domestic Part 121 dispatch release?', b:'The certificated aircraft dispatcher and the Pilot in Command (§121.601).'},
+{cat:'dispatch', f:'What must a dispatch release contain, per §121.613?', b:'Aircraft ID, trip number, route, minimum fuel supply, and alternate airport(s) if required.'},
+{cat:'dispatch', f:'What is the "1-2-3" alternate airport rule, in plain terms?', b:'An alternate is required unless forecast weather at destination, from 1 hour before to 1 hour after ETA, meets specified ceiling/visibility margins above minimums (§121.617–621).'},
+{cat:'dispatch', f:'What authority does the PIC have during an in-flight emergency requiring immediate action?', b:'Under §121.557/558, the PIC may deviate from Part 121 (and applicable Part 91) rules to the extent required to meet the emergency, with a report required afterward.'},
+{cat:'dispatch', f:'What accident illustrates a breakdown in cross-checking operational control information (e.g., runway/NOTAM data)?', b:'Comair Flight 5191 (Lexington, 2006) — crew attempted takeoff from the wrong, shorter runway.'},
+
+{cat:'emerg', f:'What is required for extended overwater operations beyond standard emergency equipment?', b:'Life vests for each occupant, life rafts of sufficient capacity, an ELT, and pyrotechnic signaling devices (§121.339–341).'},
+{cat:'emerg', f:'What accident is the standard positive-outcome case study for overwater emergency equipment and training?', b:'US Airways Flight 1549, the 2009 "Miracle on the Hudson" ditching — zero fatalities, aided by required flotation equipment and crew emergency training.'},
+{cat:'emerg', f:'What two items does Subpart X require for onboard medical response?', b:'An enhanced Emergency Medical Kit (EMK) and an Automated External Defibrillator (AED), with crew trained in their use.'},
+{cat:'emerg', f:'What accident drove the strengthening of hazmat training requirements under Subpart Z?', b:'ValuJet Flight 592 (1996) — improperly packaged/labeled chemical oxygen generators carried as cargo ignited in flight, killing all aboard.'},
+{cat:'emerg', f:'Who must complete hazmat training under Subpart Z — only cargo staff?', b:'No — any employee who handles, accepts, loads, or could reasonably encounter hazardous materials, including flight crew and gate/ramp personnel.'},
+];
+
+/* =========================================================
+   DATA: Quiz questions
+========================================================= */
+const QUIZ = [
+{cat:'gen', q:'Under §121.1, which best describes a "domestic" Part 121 operation?', choices:['Scheduled service within the 48 contiguous states and D.C.','Any flight over 500 nautical miles','Charter-only operations','Any flight using a turbojet airplane'], correct:0, explain:'Domestic operations are scheduled operations conducted within the 48 contiguous states and D.C. Flag operations cover Alaska/Hawaii/territories/international; supplemental covers charter-type large-aircraft operations.'},
+{cat:'gen', q:'What is the relationship between Part 121 and a carrier\'s Operations Specifications (OpSpecs)?', choices:['OpSpecs override Part 121 whenever they conflict','Part 121 sets the general floor; OpSpecs define specifically what a carrier is authorized to do','OpSpecs are optional for domestic carriers','OpSpecs only apply to maintenance, not flight operations'], correct:1, explain:'Part 121 establishes general requirements; OpSpecs are the carrier-specific, legally binding authorization for exactly which aircraft, routes, and special procedures may be used.'},
+{cat:'gen', q:'What primarily limits an airplane\'s maximum takeoff weight on a given runway?', choices:['Only the manufacturer\'s maximum structural takeoff weight','Field length, obstacles, and one-engine-inoperative climb performance','Fuel price and payload revenue','Cabin crew count'], correct:1, explain:'Performance-limited weight accounts for runway length, obstacle clearance, and OEI climb gradient — often more restrictive than the structural max weight.'},
+
+{cat:'manuals', q:'What must happen before a carrier can operate a newly added aircraft type under Part 121?', choices:['Nothing extra — Part 121 already covers all aircraft generically','Manuals (FOM/AOM) for that type must be prepared and FAA-accepted', 'Only the maintenance manual needs updating','Pilots just need a type rating; manuals are optional'], correct:1, explain:'§121.133/135 require carrier manuals covering procedures, weight and balance, MEL, and training for each type — these must be FAA-accepted before operations begin.'},
+{cat:'manuals', q:'The Airplane Flight Manual (AFM) is best described as:', choices:['An optional reference document','The carrier\'s internal training syllabus','The manufacturer-produced document setting certificated limits the FOM must operate within','A record of individual pilot flight hours'], correct:2, explain:'The AFM sets hard, certificated limitations (speeds, weights, systems limits); the company FOM builds procedures around those limits.'},
+{cat:'manuals', q:'What FAA database was strengthened partly in response to record-keeping gaps found after Colgan 3407?', choices:['NOTAM Distribution System','Pilot Records Database (PRD)','MEL Database','Aircraft Registry'], correct:1, explain:'The PRD was created/strengthened to give hiring carriers better access to a pilot\'s training and performance history.'},
+
+{cat:'crew', q:'What does §121.436 require of a newly hired airline first officer?', choices:['A commercial pilot certificate and 250 hours','An ATP certificate and completion of ATP-CTP','Only a type rating in the aircraft flown','A four-year college degree'], correct:1, explain:'§121.436, enacted after Colgan 3407, requires an ATP certificate and completion of the Airline Transport Pilot Certification Training Program before serving as a 121 first officer.'},
+{cat:'crew', q:'How often must Part 121 pilots typically complete a proficiency check?', choices:['Every 5 years','Every 12 calendar months (or 6 months for some operations)','Only once, at initial hire','Every 90 days'], correct:1, explain:'§121.441 requires periodic simulator proficiency checks, generally on a 12-month cycle (6 months for some operations/seats).'},
+{cat:'crew', q:'CRM/TEM training under §121.404 must be:', choices:['A one-time class at initial hire only','Integrated throughout both initial and recurrent training','Optional for captains with over 10 years of experience','Taught only in the classroom, never in the simulator'], correct:1, explain:'CRM/TEM is required to be woven through initial and recurrent training, not delivered as a single stand-alone session.'},
+{cat:'crew', q:'What happens under §121.434 if a pilot fails a proficiency check?', choices:['They are automatically terminated','They may retest immediately with no further training required','Additional training is generally required before retesting is allowed','Their certificate is automatically suspended by the FAA'], correct:2, explain:'§121.434 generally requires additional training before a retest, and repeated failures can trigger a more formal remedial program.'},
+
+{cat:'duty', q:'Under Part 117 Table B, which factor(s) determine the maximum unaugmented Flight Duty Period?', choices:['Aircraft type only','Acclimated scheduled report time and number of planned flight segments','Total crew experience only','Company seniority of the captain'], correct:1, explain:'Table B cross-references acclimated report time against planned segment count to set the max unaugmented FDP.'},
+{cat:'duty', q:'What is the minimum required rest period under §117.25?', choices:['8 consecutive hours, duty-free','10 consecutive hours, including an opportunity for 8 uninterrupted hours of sleep','12 consecutive hours with no sleep requirement specified','24 hours once per week only'], correct:1, explain:'§117.25 requires 10 consecutive hours of rest that include an opportunity for at least 8 uninterrupted hours of sleep, free of all duty.'},
+{cat:'duty', q:'Which Part 121 operations are generally NOT covered by Part 117?', choices:['Domestic passenger scheduled service','Most all-cargo (supplemental) operations','Flag passenger operations','Regional passenger operations'], correct:1, explain:'Most all-cargo Part 121 supplemental operations remain under the older Subpart S duty-time rules rather than Part 117.'},
+{cat:'duty', q:'What accident most directly led to the creation of Part 117?', choices:['TWA Flight 800 (1996)','Colgan Air Flight 3407 (2009)','ValuJet Flight 592 (1996)','US Airways Flight 1549 (2009)'], correct:1, explain:'Part 117 (2014) followed directly from NTSB findings and Congressional action after Colgan 3407, where fatigue could not be ruled out as a contributing factor.'},
+{cat:'duty', q:'What is the maximum Reserve Availability Period (RAP) under §117.21?', choices:['8 hours','10 hours','14 hours','16 hours'], correct:2, explain:'§117.21 caps the Reserve Availability Period at 14 hours.'},
+
+{cat:'equip', q:'What is the primary purpose of TAWS (§121.356)?', choices:['Detecting other traffic','Preventing Controlled Flight Into Terrain (CFIT)','Monitoring engine performance','Detecting wind shear only'], correct:1, explain:'TAWS/EGPWS provides terrain-closure alerts specifically to prevent CFIT accidents.'},
+{cat:'equip', q:'What has changed regarding CVR retention requirements in recent years?', choices:['Retention was shortened from 25 hours to 2 hours','Retention has been extended, moving from 2 hours toward 25 hours for newer/retrofitted aircraft','CVRs are no longer required','Retention requirements are unrelated to aircraft age'], correct:1, explain:'The FAA has moved to extend CVR retention (historically just 2 hours) to 25 hours, after investigators lost audio data on several events. Always verify the current rule and your fleet\'s actual equipage.'},
+{cat:'equip', q:'§121.305 requires redundancy primarily for:', choices:['Cabin entertainment systems','Attitude, heading, airspeed, and altitude flight instruments','Galley equipment','Cargo hold lighting'], correct:1, explain:'Redundant primary flight instruments ensure no single instrument failure removes critical flight data from the crew.'},
+
+{cat:'maint', q:'Who holds ultimate legal responsibility for aircraft airworthiness under §121.363, even when maintenance is outsourced?', choices:['The contracted MRO facility','The certificate holder (the airline)','The aircraft manufacturer','The individual mechanic who signed off the work'], correct:1, explain:'§121.363 places primary airworthiness responsibility on the certificate holder — it cannot be delegated away by contracting out the work.'},
+{cat:'maint', q:'What is the purpose of CASS (§121.374)?', choices:['To schedule pilot recurrent training','To continually analyze the effectiveness of the carrier\'s maintenance program and correct deficiencies','To track passenger complaints','To calculate fuel reserves'], correct:1, explain:'CASS is a self-monitoring feedback loop: it looks for maintenance-program trends and deficiencies and drives corrective action.'},
+{cat:'maint', q:'Which accident is most closely tied to gaps in fan-blade inspection technology and maintenance trend analysis?', choices:['Southwest Airlines Flight 1380 (2018)','Air Florida Flight 90 (1982)','Comair Flight 5191 (2006)','ValuJet Flight 592 (1996)'], correct:0, explain:'Southwest 1380 involved a fan-blade fatigue crack that likely predated a 2012 overhaul and went undetected by the inspection method then in use — leading to a fleet-wide inspection AD.'},
+{cat:'maint', q:'A carrier\'s MEL, compared to the Master Minimum Equipment List (MMEL), must be:', choices:['Less restrictive, to allow more dispatch flexibility','Identical in every respect, with no carrier-specific changes allowed','As restrictive as, or more restrictive than, the MMEL','Unrelated to the MMEL'], correct:2, explain:'A carrier MEL is derived from the MMEL and can never be less restrictive — only equally or more restrictive.'},
+
+{cat:'ops', q:'The sterile cockpit rule (§121.542) applies during which phases of flight?', choices:['Only during pushback','Taxi, takeoff, landing, and all operations below 10,000 ft (except cruise)','Only above FL180','The entire flight, including cruise'], correct:1, explain:'Sterile cockpit applies to critical phases: taxi, takeoff, landing, and operations below 10,000 ft, excluding normal cruise flight.'},
+{cat:'ops', q:'What does the "clean aircraft concept" under §121.629 require?', choices:['Aircraft must be washed before every flight','Zero tolerance for frost, ice, or snow on critical surfaces before takeoff','Only the windshield must be free of ice','De-icing is optional if delays are expected'], correct:1, explain:'The clean aircraft concept prohibits takeoff with any contamination on critical surfaces — not "an acceptable amount."'},
+{cat:'ops', q:'Which accident is most associated with today\'s deicing/clean aircraft training emphasis?', choices:['Air Florida Flight 90 (1982)','Southwest Airlines Flight 1380 (2018)','Avianca Flight 052 (1990)','US Airways Flight 1549 (2009)'], correct:0, explain:'Air Florida 90 crashed into the Potomac after inadequate deicing and improper engine anti-ice use — a foundational case for today\'s clean aircraft concept.'},
+{cat:'ops', q:'Under standard domestic fuel requirements (§121.639/645), a flight must carry fuel to reach the destination, then the alternate (if required), plus a reserve of:', choices:['15 minutes','30 minutes','45 minutes at normal cruise consumption','2 hours'], correct:2, explain:'Standard domestic reserve fuel is 45 minutes at normal cruise fuel consumption, beyond destination and alternate fuel.'},
+{cat:'ops', q:'What accident highlights the importance of precise "fuel emergency" phraseology to ATC?', choices:['Avianca Flight 052 (1990)','ValuJet Flight 592 (1996)','Comair Flight 5191 (2006)','TWA Flight 800 (1996)'], correct:0, explain:'Avianca 052 ran critically low on fuel near JFK without ever clearly declaring a fuel emergency, contributing to the crash.'},
+
+{cat:'dispatch', q:'For domestic Part 121 operations, a dispatch release requires joint authorization from:', choices:['The PIC alone','The certificated aircraft dispatcher and the PIC','ATC and the PIC','The maintenance director and the PIC'], correct:1, explain:'§121.601 requires joint authorization from a certificated aircraft dispatcher and the PIC before a domestic flight can begin.'},
+{cat:'dispatch', q:'The "1-2-3" alternate airport rule concerns:', choices:['Fuel reserve calculation','Whether a destination alternate airport must be listed, based on forecast weather near ETA','Crew rest requirements','Maximum number of flight segments per day'], correct:1, explain:'§121.617–621 requires an alternate unless forecast weather at destination (within a window around ETA) exceeds specified margins above minimums.'},
+{cat:'dispatch', q:'Which accident is most associated with breakdowns in cross-checking operational/runway information before takeoff?', choices:['Comair Flight 5191 (2006)','US Airways Flight 1549 (2009)','Southwest Airlines Flight 1380 (2018)','ValuJet Flight 592 (1996)'], correct:0, explain:'Comair 5191 attempted takeoff from the wrong, shorter runway at Lexington — a case frequently used to teach operational-control cross-checking.'},
+{cat:'dispatch', q:'Under §121.557, who may deviate from Part 121 rules during an in-flight emergency requiring immediate action?', choices:['Only the dispatcher, with PIC concurrence','The Pilot in Command','Any crewmember, individually','Only with prior ATC approval'], correct:1, explain:'The PIC may deviate from any Part 121 (and applicable Part 91) rule to the extent required to meet the emergency, and must report the deviation afterward.'},
+
+{cat:'emerg', q:'What accident is the standard positive-outcome case study for overwater emergency equipment and crew training?', choices:['US Airways Flight 1549 (2009)','Air Florida Flight 90 (1982)','Avianca Flight 052 (1990)','Comair Flight 5191 (2006)'], correct:0, explain:'The 2009 Hudson River ditching resulted in zero fatalities, aided by required flotation equipment and thorough crew emergency training.'},
+{cat:'emerg', q:'Subpart Z hazmat training applies to:', choices:['Only dedicated cargo-handling specialists','Any employee who could handle, accept, load, or encounter hazardous materials, including flight crew and gate/ramp staff','Only pilots','Only maintenance technicians'], correct:1, explain:'Hazmat training under Subpart Z applies broadly across job functions that could reasonably encounter hazardous materials.'},
+{cat:'emerg', q:'What accident most directly led to strengthened hazmat training and carriage rules?', choices:['ValuJet Flight 592 (1996)','TWA Flight 800 (1996)','Colgan Air Flight 3407 (2009)','Southwest Airlines Flight 1380 (2018)'], correct:0, explain:'ValuJet 592 crashed after improperly packaged/labeled chemical oxygen generators carried as cargo ignited in flight.'},
+{cat:'emerg', q:'What two pieces of onboard medical equipment does Subpart X require?', choices:['A stretcher and IV kit','An enhanced Emergency Medical Kit (EMK) and an AED','A defibrillator and a ventilator','A full trauma surgical kit'], correct:1, explain:'Subpart X requires an enhanced EMK and an Automated External Defibrillator, along with crew training in their use.'},
+];
+
+/* =========================================================
+   Part 117 Table B data (acclimated start time -> FDP by legs 1..7+)
+========================================================= */
+const TABLE_B = [
+ {time:'0000–0359', vals:[9,9,9,9,9,9,9]},
+ {time:'0400–0459', vals:[10,10,10,10,9,9,9]},
+ {time:'0500–0559', vals:[12,12,12,12,11.5,11,10.5]},
+ {time:'0600–0659', vals:[13,13,12,12,11.5,11,10.5]},
+ {time:'0700–1159', vals:[14,14,13,13,12.5,12,11.5]},
+ {time:'1200–1259', vals:[13,13,13,13,12.5,12,11.5]},
+ {time:'1300–1659', vals:[12,12,12,12,11.5,11,10.5]},
+ {time:'1700–2159', vals:[12,12,11,11,10,9,9]},
+ {time:'2200–2259', vals:[11,11,10,10,9,9,9]},
+ {time:'2300–2359', vals:[10,10,10,9,9,9,9]},
+];
+
+/* =========================================================
+   STATE / persistence
+========================================================= */
+const LS_KEY = 'p121study_v1';
+function loadState(){
+  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {reviewed:{}, cardsSeen:{}, quizzesDone:0, bestScore:null}; }
+  catch(e){ return {reviewed:{}, cardsSeen:{}, quizzesDone:0, bestScore:null}; }
+}
+function saveState(){ localStorage.setItem(LS_KEY, JSON.stringify(state)); }
+let state = loadState();
+
+/* =========================================================
+   NAV / view switching
+========================================================= */
+function showView(id, btn){
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-'+id).classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  currentLibFilter = null;
+  if(id==='library') renderLibrary();
+  if(id==='dashboard') renderDashboard();
+  if(id==='flashcards') startDeck();
+  if(id==='quiz') renderQuizSetup();
+  if(id==='calculator') { /* static */ }
+}
+
+/* sidebar category buttons */
+let currentLibFilter = null;
+function buildSidebarCats(){
+  const el = document.getElementById('sidebarCats');
+  el.innerHTML = CATEGORIES.map(c=>
+    `<button class="catbtn" onclick="openLibraryFiltered('${c.id}')"><span class="sw" style="background:${c.color}"></span>${c.name}</button>`
+  ).join('');
+}
+function openLibraryFiltered(catId){
+  currentLibFilter = catId;
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
+  document.getElementById('view-library').classList.add('active');
+  document.querySelectorAll('.navbtn').forEach(b=>b.classList.remove('active'));
+  document.querySelector('[data-view="library"]').classList.add('active');
+  renderLibrary();
+}
+
+/* =========================================================
+   LIBRARY view
+========================================================= */
+function renderLibrary(){
+  const search = (document.getElementById('libSearch').value||'').toLowerCase();
+  let list = REGS.filter(r=>r.points.length || r.rw); // skip pure cross-ref stub entries with no content
+  if(currentLibFilter) list = list.filter(r=>r.cat===currentLibFilter);
+  if(search){
+    list = list.filter(r=> (r.title+r.summary+r.cite+r.rw).toLowerCase().includes(search));
+  }
+  const titleEl = document.getElementById('lib-title');
+  const subEl = document.getElementById('lib-sub');
+  if(currentLibFilter){
+    const c = catOf(currentLibFilter);
+    titleEl.textContent = c.name;
+    subEl.textContent = list.length + ' regulations in this subpart group';
+  } else {
+    titleEl.textContent = 'Regulation Library';
+    subEl.textContent = 'All subparts · ' + list.length + ' regulations';
+  }
+  document.getElementById('libraryList').innerHTML = list.map(r=>{
+    const c = catOf(r.cat);
+    const reviewed = !!state.reviewed[r.cite];
+    return `<div class="reg-card">
+      <div class="reg-head">
+        <div>
+          <span class="reg-cite" style="background:${c.color}">${r.cite}</span>
+          <div class="reg-title">${r.title}</div>
+        </div>
+        <button class="mark-btn ${reviewed?'done':''}" onclick="toggleReviewed('${escapeAttr(r.cite)}', this)">${reviewed?'✓ Reviewed':'Mark reviewed'}</button>
+      </div>
+      <div class="reg-summary">${r.summary}</div>
+      ${r.points.length? `<ul class="reg-points">${r.points.map(p=>`<li>${p}</li>`).join('')}</ul>`:''}
+      ${r.rw? `<div class="reg-rw"><b>Real-world example:</b> ${r.rw}</div>`:''}
+    </div>`;
+  }).join('') || '<p style="color:var(--muted)">No regulations match your search.</p>';
+}
+function escapeAttr(s){ return s.replace(/'/g,"\\'"); }
+function toggleReviewed(cite, btn){
+  state.reviewed[cite] = !state.reviewed[cite];
+  saveState();
+  renderLibrary();
+  updateSidebarMini();
+  renderDashboard();
+}
+
+/* =========================================================
+   FLASHCARDS
+========================================================= */
+let deck = [], deckIndex = 0;
+function populateFcCategorySelect(){
+  const sel = document.getElementById('fcCategory');
+  sel.innerHTML = '<option value="all">All subparts (mixed)</option>' +
+    CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');
+}
+function startDeck(){
+  const val = document.getElementById('fcCategory').value || 'all';
+  deck = val==='all' ? FLASHCARDS.slice() : FLASHCARDS.filter(c=>c.cat===val);
+  shuffleArray(deck);
+  deckIndex = 0;
+  document.getElementById('flashcard').classList.remove('flipped');
+  renderCard();
+}
+function shuffleArray(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } }
+function renderCard(){
+  if(!deck.length) return;
+  const c = deck[deckIndex];
+  const cat = catOf(c.cat);
+  document.getElementById('fcTagFront').textContent = cat.short;
+  document.getElementById('fcTagBack').textContent = cat.short;
+  document.getElementById('fcFrontText').textContent = c.f;
+  document.getElementById('fcBackText').textContent = c.b;
+  document.getElementById('fcCount').textContent = (deckIndex+1)+' / '+deck.length;
+  document.getElementById('flashcard').classList.remove('flipped');
+  const key = c.cat+'|'+c.f;
+  if(!state.cardsSeen[key]){ state.cardsSeen[key]=true; saveState(); }
+}
+function flipCard(){ document.getElementById('flashcard').classList.toggle('flipped'); }
+function nextCard(){ if(!deck.length) return; deckIndex=(deckIndex+1)%deck.length; renderCard(); }
+function prevCard(){ if(!deck.length) return; deckIndex=(deckIndex-1+deck.length)%deck.length; renderCard(); }
+document.addEventListener('keydown', e=>{
+  if(!document.getElementById('view-flashcards').classList.contains('active')) return;
+  if(e.key==='ArrowRight') nextCard();
+  if(e.key==='ArrowLeft') prevCard();
+  if(e.key===' '){ e.preventDefault(); flipCard(); }
+});
+
+/* =========================================================
+   QUIZ
+========================================================= */
+let quizQuestions = [], quizIndex = 0, quizScore = 0, quizAnswered = false;
+function renderQuizSetup(){
+  document.getElementById('quizArea').innerHTML = `
+    <div class="quiz-setup">
+      <h3 style="margin-top:0;">Configure your quiz</h3>
+      <label>Subpart focus</label>
+      <select id="quizCat">
+        <option value="all">All subparts (mixed)</option>
+        ${CATEGORIES.map(c=>`<option value="${c.id}">${c.name}</option>`).join('')}
+      </select>
+      <label>Number of questions</label>
+      <select id="quizLen">
+        <option value="10">10</option>
+        <option value="20">20</option>
+        <option value="all">All available</option>
+      </select>
+      <button class="primary" style="margin-top:18px;width:100%;padding:11px;" onclick="beginQuiz()">Start Quiz</button>
+    </div>`;
+}
+function beginQuiz(){
+  const cat = document.getElementById('quizCat').value;
+  const len = document.getElementById('quizLen').value;
+  let pool = cat==='all' ? QUIZ.slice() : QUIZ.filter(q=>q.cat===cat);
+  shuffleArray(pool);
+  if(len!=='all') pool = pool.slice(0, parseInt(len));
+  quizQuestions = pool;
+  quizIndex = 0; quizScore = 0;
+  renderQuestion();
+}
+function renderQuestion(){
+  quizAnswered = false;
+  const q = quizQuestions[quizIndex];
+  const cat = catOf(q.cat);
+  const letters = ['A','B','C','D'];
+  document.getElementById('quizArea').innerHTML = `
+    <div class="q-card">
+      <span class="q-tag" style="background:${cat.color}22;color:${cat.color}">${cat.name}</span>
+      <div class="q-text">${q.q}</div>
+      <div id="choicesWrap">
+        ${q.choices.map((ch,i)=>`<button class="q-choice" onclick="answerQuiz(${i})">${letters[i]}. ${ch}</button>`).join('')}
+      </div>
+      <div class="q-explain" id="qExplain">${q.explain}</div>
+      <div class="q-footer">
+        <span class="q-progress">Question ${quizIndex+1} of ${quizQuestions.length} · Score: ${quizScore}</span>
+        <button class="q-next" id="qNextBtn" disabled onclick="nextQuestion()">${quizIndex+1===quizQuestions.length?'Finish':'Next →'}</button>
+      </div>
+    </div>`;
+}
+function answerQuiz(i){
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIndex];
+  const btns = document.querySelectorAll('#choicesWrap .q-choice');
+  btns.forEach((b,idx)=>{
+    b.disabled = true;
+    if(idx===q.correct) b.classList.add('correct');
+    else if(idx===i) b.classList.add('incorrect');
+  });
+  if(i===q.correct) quizScore++;
+  document.getElementById('qExplain').classList.add('show');
+  document.getElementById('qNextBtn').disabled = false;
+}
+function nextQuestion(){
+  if(quizIndex+1 < quizQuestions.length){
+    quizIndex++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
+}
+function finishQuiz(){
+  const pct = Math.round((quizScore/quizQuestions.length)*100);
+  state.quizzesDone = (state.quizzesDone||0)+1;
+  if(state.bestScore===null || pct>state.bestScore) state.bestScore = pct;
+  saveState();
+  let msg = pct>=90?'Excellent — instructor-ready recall.':pct>=75?'Solid grasp — review the misses below your target subparts.':pct>=50?'Getting there — spend more time in the Flashcards and Library views.':'Worth another pass through the Regulation Library before retesting.';
+  document.getElementById('quizArea').innerHTML = `
+    <div class="q-card score-card">
+      <div class="big">${pct}%</div>
+      <div class="msg">${quizScore} / ${quizQuestions.length} correct — ${msg}</div>
+      <button class="primary" style="padding:10px 20px;border-radius:9px;border:1px solid var(--blue);background:var(--blue);color:#fff;font-weight:600;cursor:pointer;" onclick="renderQuizSetup()">Try another quiz</button>
+    </div>`;
+  updateSidebarMini();
+  renderDashboard();
+}
+
+/* =========================================================
+   FDP CALCULATOR
+========================================================= */
+function buildCalculator(){
+  const timeSel = document.getElementById('calcTime');
+  timeSel.innerHTML = TABLE_B.map((r,i)=>`<option value="${i}">${r.time}</option>`).join('');
+  timeSel.addEventListener('change', updateCalc);
+  document.getElementById('calcLegs').addEventListener('change', updateCalc);
+  buildFdpTable();
+  updateCalc();
+}
+function updateCalc(){
+  const ti = parseInt(document.getElementById('calcTime').value);
+  const legIdx = parseInt(document.getElementById('calcLegs').value)-1;
+  const val = TABLE_B[ti].vals[legIdx];
+  document.getElementById('calcResult').textContent = val + ' hrs';
+  buildFdpTable(ti, legIdx);
+}
+function buildFdpTable(hlRow, hlCol){
+  const legsHead = ['1','2','3','4','5','6','7+'];
+  let html = '<tr><th>Report Time</th>' + legsHead.map(l=>`<th>${l} leg${l==='1'?'':'s'}</th>`).join('') + '</tr>';
+  TABLE_B.forEach((r,ri)=>{
+    html += `<tr><td class="${ri===hlRow?'rowhl':''}" style="text-align:left;font-weight:600;">${r.time}</td>`;
+    r.vals.forEach((v,ci)=>{
+      const isHl = ri===hlRow && ci===hlCol;
+      html += `<td class="${isHl?'hl':''}">${v}</td>`;
+    });
+    html += '</tr>';
+  });
+  document.getElementById('fdpTable').innerHTML = html;
+}
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+function renderDashboard(){
+  document.getElementById('pill-regcount').textContent = REGS.filter(r=>r.points.length||r.rw).length + ' regulations';
+  document.getElementById('pill-cardcount').textContent = FLASHCARDS.length + ' flashcards';
+  document.getElementById('pill-quizcount').textContent = QUIZ.length + ' quiz questions';
+
+  const totalRegs = REGS.filter(r=>r.points.length||r.rw).length;
+  const reviewedCount = Object.values(state.reviewed).filter(Boolean).length;
+  document.getElementById('stat-reviewed').textContent = reviewedCount + ' / ' + totalRegs;
+  document.getElementById('stat-cards').textContent = Object.keys(state.cardsSeen).length + ' / ' + FLASHCARDS.length;
+  document.getElementById('stat-quizzes').textContent = state.quizzesDone||0;
+  document.getElementById('stat-best').textContent = state.bestScore===null||state.bestScore===undefined ? '—' : state.bestScore+'%';
+
+  const wrap = document.getElementById('catProgressList');
+  wrap.innerHTML = CATEGORIES.map(c=>{
+    const regsInCat = REGS.filter(r=>r.cat===c.id && (r.points.length||r.rw));
+    const reviewedInCat = regsInCat.filter(r=>state.reviewed[r.cite]).length;
+    const pct = regsInCat.length? Math.round((reviewedInCat/regsInCat.length)*100) : 0;
+    return `<div class="cat-progress-row">
+      <span class="sw" style="background:${c.color}"></span>
+      <span class="name">${c.name}</span>
+      <div class="bar"><div style="width:${pct}%;background:${c.color}"></div></div>
+      <span class="pct">${pct}%</span>
+    </div>`;
+  }).join('');
+}
+function updateSidebarMini(){
+  const totalRegs = REGS.filter(r=>r.points.length||r.rw).length;
+  const reviewedCount = Object.values(state.reviewed).filter(Boolean).length;
+  const pct = totalRegs? Math.round((reviewedCount/totalRegs)*100):0;
+  document.getElementById('miniBar').style.width = pct+'%';
+  document.getElementById('miniPct').textContent = reviewedCount+' / '+totalRegs+' marked reviewed';
+}
+
+/* =========================================================
+   INIT
+========================================================= */
+buildSidebarCats();
+populateFcCategorySelect();
+buildCalculator();
+renderDashboard();
+updateSidebarMini();
+</script>
+</body>
+</html>

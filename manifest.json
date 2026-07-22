@@ -1,0 +1,18 @@
+[
+  {
+    "id": "part141-checkride-prep",
+    "title": "Part 141 Chief Instructor Checkride Prep",
+    "description": "Study and prep tool for the Part 141 Chief Instructor checkride.",
+    "file": "Part141_Chief_Instructor_Checkride_Prep.html",
+    "category": "Aviation",
+    "dateAdded": "2026-07-22"
+  },
+  {
+    "id": "part121-study-app",
+    "title": "Part 121 Study Hub — A220-300 Ground Instructor Prep",
+    "description": "Ground instructor study hub for A220-300 Part 121 training.",
+    "file": "part121_study_app.html",
+    "category": "Aviation",
+    "dateAdded": "2026-07-22"
+  }
+]

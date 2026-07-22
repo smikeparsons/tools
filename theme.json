@@ -1,0 +1,13 @@
+{
+  "siteTitle": "Sean's App Hub",
+  "subtitle": "Your personal collection of tools",
+  "icon": "🧰",
+  "primaryColor": "#3b82f6",
+  "backgroundColor": "#0f172a",
+  "cardColor": "#1e293b",
+  "textColor": "#e2e8f0",
+  "font": "system",
+  "cardStyle": "rounded",
+  "shadow": true,
+  "layout": "grid"
+}
